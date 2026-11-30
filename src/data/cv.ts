@@ -271,6 +271,11 @@ export const cv: CvSection[] = [
       },
       {
         year: '2026',
+        en: '《Ignorance Online》NONTECH — Live AudioVisual Cinema, 2026 Wandering Festival (聲徜音樂節), C-LAB, Taipei, Taiwan',
+        zh: '《Ignorance Online》NONTECH — 音像現場電影，2026 聲徜音樂節 Wandering，臺灣當代文化實驗場 C-LAB，臺北，臺灣',
+      },
+      {
+        year: '2026',
         en: '《Ignorance Online》NONTECH — Live AudioVisual Cinema, An8xCore, Berlin, Germany',
         zh: '《Ignorance Online》NONTECH — 音像現場電影，An8xCore，柏林，德國',
       },
