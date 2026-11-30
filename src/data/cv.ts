@@ -256,6 +256,21 @@ export const cv: CvSection[] = [
     entries: [
       {
         year: '2026',
+        en: '《Gouty Stone Ambient Set》Trigger, Shanghai, China — China tour',
+        zh: '《Gouty Stone Ambient Set》Trigger，上海，中國 — 中國巡迴',
+      },
+      {
+        year: '2026',
+        en: '《Gouty Stone Ambient Set》肆么么, Hangzhou, China — China tour',
+        zh: '《Gouty Stone Ambient Set》肆么么，杭州，中國 — 中國巡迴',
+      },
+      {
+        year: '2026',
+        en: '《Gouty Stone Ambient Set》Modular Commune Festival, Beijing, China — China tour',
+        zh: '《Gouty Stone Ambient Set》Modular Commune Festival，北京，中國 — 中國巡迴',
+      },
+      {
+        year: '2026',
         en: '《Ignorance Online》NONTECH — Live AudioVisual Cinema, An8xCore, Berlin, Germany',
         zh: '《Ignorance Online》NONTECH — 音像現場電影，An8xCore，柏林，德國',
       },
