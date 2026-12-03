@@ -12,7 +12,6 @@ gallery:
   - ../../assets/works/gouty-stone-1.jpg
   - ../../assets/works/gouty-stone-2.jpg
   - ../../assets/works/gouty-stone-3.jpg
-  - ../../assets/works/gouty-stone-4.jpg
 videos:
   - id: 8vP7M6DHYr8
     title:

@@ -254,6 +254,9 @@ export const cv: CvSection[] = [
     title: 'cv.performance',
     collapseAfter: 8,
     entries: [
+      // 2026 is ordered newest first. The entries carry a year only, so the
+      // months live here: Oct 31 / Oct 28 / Oct 23 (China tour), Sep (聲徜),
+      // then May for both An8xCore and L.E.V.
       {
         year: '2026',
         en: '《Gouty Stone Ambient Set》Trigger, Shanghai, China — China tour',
@@ -276,6 +279,8 @@ export const cv: CvSection[] = [
       },
       {
         year: '2026',
+        // May 2026, as is L.E.V. below; their order relative to each other
+        // is unconfirmed.
         en: '《Ignorance Online》NONTECH — Live AudioVisual Cinema, An8xCore, Berlin, Germany',
         zh: '《Ignorance Online》NONTECH — 音像現場電影，An8xCore，柏林，德國',
       },
