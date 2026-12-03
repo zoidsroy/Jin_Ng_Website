@@ -25,8 +25,8 @@ export const profile = {
 
   /** Also used as the meta description and OG description. */
   tagline: {
-    en: 'Media Art Artist · Music Producer · Creative Coder',
-    zh: '新媒體藝術創作者 · 音樂製作人 · 創意編程',
+    en: 'Media Artist · Music Producer · Creative Coder',
+    zh: '媒體藝術創作者 · 音樂製作人 · 創意編程',
   } satisfies Localized,
 
   /** Alias used for the music project. */
