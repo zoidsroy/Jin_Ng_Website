@@ -90,6 +90,11 @@ const WIDTHS = [480, 900, 1600];
     /* Two-up on a desktop: performance stills need the size to read. */
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
     gap: clamp(0.75rem, 1.5vw, 1.25rem);
+    /* Portrait and landscape stills sit side by side on the Gouty Stone
+       page. Let each frame keep its own height instead of stretching its
+       box to the tallest in the row, which leaves the short one floating
+       in empty space. */
+    align-items: start;
   }
 
   .gallery__button {
