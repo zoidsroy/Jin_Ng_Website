@@ -44,6 +44,11 @@ cover: ../../assets/works/portfolio-15.jpg # 作品牆縮圖 + 社群分享圖
 gallery: # 內頁圖輯，可省略
   - ../../assets/works/15-1.jpg
   - ../../assets/works/15-2.jpg
+videos: # 內頁嵌入的 YouTube 演出影片，可省略
+  - id: 8vP7M6DHYr8 # 只填影片 ID，不是整串網址
+    title:
+      en: Ambient live set at Trigger, Shanghai
+      zh: Ambient Live Set — Trigger，上海
 link: https://youtu.be/xxxx # 外部連結，可省略
 description:
   en: |
@@ -60,6 +65,12 @@ description:
 
 原始圖越大越好（建議長邊 ≥ 1600px），Astro 會自己縮小；
 目前圖輯來源多半只有 800px，燈箱放大後會受限於此。
+
+影片的 `id` 是網址 `youtube.com/watch?v=` 後面那一串，
+例如 `https://www.youtube.com/watch?v=8vP7M6DHYr8` 的 ID 就是 `8vP7M6DHYr8`。
+播放器要按下去才會載入，而且走 youtube-nocookie.com，
+所以在訪客自己按下播放之前，網站不會對 Google 發出任何請求。
+縮圖也是同理 —— 版面上那個播放按鈕是本地畫的，不是 YouTube 的預覽圖。
 
 `draft: true` 可以讓一件作品暫時不出現在網站上，但檔案留著。
 

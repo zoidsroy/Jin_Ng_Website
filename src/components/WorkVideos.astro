@@ -1,0 +1,199 @@
+---
+import { useTranslations } from '../data/ui';
+import { t, type Lang } from '../lib/i18n';
+
+interface Video {
+  id: string;
+  title: { en: string; zh?: string };
+}
+
+interface Props {
+  videos: Video[];
+  lang: Lang;
+}
+
+const { videos, lang } = Astro.props;
+const ui = useTranslations(lang);
+
+/**
+ * youtube-nocookie.com, and no thumbnail image either: a YouTube poster is
+ * served from i.ytimg.com, which would mean a request to Google on page load
+ * for every video listed — exactly what the facade exists to avoid. The frame
+ * below is drawn locally and the embed only appears once someone asks for it.
+ */
+const embedUrl = (id: string) =>
+  `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0&autoplay=1`;
+
+const watchUrl = (id: string) => `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
+---
+
+{
+  videos.length > 0 && (
+    <section class="videos" aria-labelledby="work-videos">
+      <h2 class="section__title videos__title" id="work-videos">{ui('work.videos')}</h2>
+
+      <ul class="videos__grid">
+        {videos.map((video) => (
+          <li class="video">
+            <button
+              class="video__facade"
+              type="button"
+              data-embed={embedUrl(video.id)}
+              data-title={t(video.title, lang)}
+              data-loading={ui('music.loading')}
+            >
+              <span class="video__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30">
+                  <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
+                </svg>
+              </span>
+              <span class="video__cue label">{ui('work.playVideo')}</span>
+            </button>
+
+            <p class="video__caption">
+              <span class="video__name">{t(video.title, lang)}</span>
+              <a
+                class="video__external"
+                href={watchUrl(video.id)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {ui('music.openOn')} YouTube <span aria-hidden="true">↗</span>
+              </a>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  .videos__title {
+    margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .videos__grid {
+    display: grid;
+    /* Two up on wide screens; a 16:9 player narrower than ~22rem is not
+       worth the column. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .video {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .video__facade {
+    position: relative;
+    display: grid;
+    place-items: center;
+    /* Pack the two rows into the middle. Without this the auto rows stretch
+       to fill the 16:9 box and the icon and its label drift to the quarter
+       points, which reads as two unrelated things rather than one button. */
+    align-content: center;
+    gap: 0.9rem;
+    width: 100%;
+    /* Hold the player's shape before and after it loads so pressing play
+       does not shove the rest of the page around. */
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--line);
+    background: var(--bg-raised);
+    transition:
+      border-color 0.25s var(--ease),
+      background 0.25s var(--ease);
+  }
+
+  .video__facade:hover {
+    border-color: var(--line-strong);
+    background: rgb(255 255 255 / 0.03);
+  }
+
+  .video__icon {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    color: var(--fg-dim);
+    /* Nudge the triangle to sit visually centred in the circle. */
+    padding-left: 0.2rem;
+    transition:
+      color 0.25s var(--ease),
+      border-color 0.25s var(--ease),
+      background 0.25s var(--ease);
+  }
+
+  .video__facade:hover .video__icon {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  .video__cue {
+    color: var(--fg-faint);
+  }
+
+  .video :global(iframe) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--line);
+    background: #000;
+  }
+
+  .video__caption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin: 0;
+    font-size: var(--step--1);
+  }
+
+  .video__name {
+    color: var(--fg-dim);
+    line-height: 1.5;
+  }
+
+  .video__external {
+    font-family: var(--font-mono);
+    letter-spacing: 0.06em;
+    color: var(--fg-faint);
+    transition: color 0.25s var(--ease);
+  }
+
+  .video__external:hover {
+    color: var(--accent);
+  }
+</style>
+
+<script>
+  for (const facade of document.querySelectorAll<HTMLButtonElement>('.video__facade')) {
+    facade.addEventListener(
+      'click',
+      () => {
+        const { embed, title, loading } = facade.dataset;
+        if (!embed) return;
+
+        facade.disabled = true;
+        const cue = facade.querySelector<HTMLElement>('.video__cue');
+        if (cue && loading) cue.textContent = loading;
+
+        const iframe = document.createElement('iframe');
+        iframe.src = embed;
+        iframe.title = title ?? '';
+        iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = 'no-referrer-when-downgrade';
+        iframe.setAttribute('frameborder', '0');
+
+        facade.replaceWith(iframe);
+      },
+      { once: true },
+    );
+  }
+</script>

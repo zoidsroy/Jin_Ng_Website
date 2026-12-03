@@ -32,6 +32,19 @@ const works = defineCollection({
       cover: image(),
       /** Gallery on the detail page. Omit to fall back to the cover alone. */
       gallery: z.array(image()).default([]),
+      /**
+       * Performance videos embedded on the detail page. Store the bare YouTube
+       * id (the `v=` value), not a URL — the embed origin is then built in one
+       * place, so every player stays on youtube-nocookie.com.
+       */
+      videos: z
+        .array(
+          z.object({
+            id: z.string(),
+            title: localized,
+          }),
+        )
+        .default([]),
       /** External link (video, album, stream). Shown as a button. */
       link: z.url().optional(),
       linkLabel: localized.optional(),

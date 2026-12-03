@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 
 import Base from '../../layouts/Base.astro';
 import Gallery from '../Gallery.astro';
+import WorkVideos from '../WorkVideos.astro';
 
 import { useTranslations } from '../../data/ui';
 import { profile } from '../../data/site';
@@ -21,8 +22,18 @@ interface Props {
 const { work, prev, next, lang } = Astro.props;
 const ui = useTranslations(lang);
 
-const { title, category, credit, year, cover, gallery, link, linkLabel, description } =
-  work.data;
+const {
+  title,
+  category,
+  credit,
+  year,
+  cover,
+  gallery,
+  videos,
+  link,
+  linkLabel,
+  description,
+} = work.data;
 
 const heading = t(title, lang);
 const body = paragraphs(t(description, lang));
@@ -114,6 +125,14 @@ const og = await getImage({
         </div>
       </div>
     </div>
+
+    {
+      videos.length > 0 && (
+        <div class="shell work__videos">
+          <WorkVideos videos={videos} lang={lang} />
+        </div>
+      )
+    }
 
     {
       images.length > 0 && (
@@ -250,6 +269,10 @@ const og = await getImage({
     font-size: var(--step-0);
     line-height: 1.75;
     max-width: 64ch;
+  }
+
+  .work__videos {
+    margin-bottom: clamp(3rem, 6vw, 5.5rem);
   }
 
   .work__gallery {

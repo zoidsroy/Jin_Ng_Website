@@ -29,6 +29,8 @@ const strings = {
   'work.next': { en: 'Next', zh: '下一件' },
   'work.prev': { en: 'Previous', zh: '上一件' },
   'work.gallery': { en: 'Gallery', zh: '圖輯' },
+  'work.videos': { en: 'Live videos', zh: '演出影像' },
+  'work.playVideo': { en: 'Play on YouTube', zh: '播放 YouTube 影片' },
   'work.untranslated': {
     en: '',
     zh: '此作品尚無中文版描述，以下為英文原文。',
