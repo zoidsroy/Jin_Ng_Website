@@ -35,7 +35,9 @@ export default defineConfig({
     '/portfolio-details9.html': '/works/right-field-bleachers',
     '/portfolio-details10.html': '/works/poetry-of-hyperlink',
     '/portfolio-details11.html': '/works/boulder',
-    '/portfolio-details12.html': '/works/i-already-call-them',
+    // 《I already call them》 is no longer a listed work, so its old page
+    // lands on the works list rather than a 404.
+    '/portfolio-details12.html': '/#works',
     '/portfolio-details13.html': '/works/meditation-moment',
     '/portfolio-details14.html': '/works/ignorance-online',
 
