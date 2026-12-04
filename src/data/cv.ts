@@ -218,9 +218,10 @@ export const cv: CvSection[] = [
         // Ars Electronica ran 3–7 Sep 2025. Placed above 《Infoxication》
         // because this section is newest first, but that one's month is
         // unconfirmed, so the order of the two 2025 lines may need a swap.
-        // Ars Electronica's own credits list the collaborators without
-        // individual work titles, so the English title here is a gloss.
-        en: '《Meditation Grey Matter》with Chia-Ning Chang and Yu-Ting Tsai — dome immersive video, 《Spherical Syntax》TNUA NMA × C-LAB Future Vision Lab, Ars Electronica Festival, Linz, Austria',
+        // 《Meditation Moment》 is the work's own English title, per Jin.
+        // Ars Electronica's listing credits the collaborating artists
+        // without naming the individual works.
+        en: '《Meditation Moment》with Chia-Ning Chang and Yu-Ting Tsai — dome immersive video, 《Spherical Syntax》TNUA NMA × C-LAB Future Vision Lab, Ars Electronica Festival, Linz, Austria',
         zh: '《冥想灰質》與張家寧、蔡昱廷 — 穹頂沉浸式影像，《穹形語法》北藝新媒系 × C-LAB 未來視覺實驗室，林茲電子藝術節，林茲，奧地利',
       },
       {

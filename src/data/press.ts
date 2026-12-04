@@ -72,7 +72,7 @@ export const press: PressEntry[] = [
     url: 'https://artouch.com/art-views/content-191455.html',
     byline: { en: 'By Jing-Hua Lee', zh: '撰文：李京樺' },
     note: {
-      en: 'Reviews three years of the TNUA New Media Art department at Ars Electronica. In the 《Spherical Syntax》 dome programme, 《Meditation Grey Matter》 by Chang Chia-Ning, Tsai Yu-Ting and Jin Ng builds a quiet immersive field from greyscale image and low-frequency pulse.',
+      en: 'Reviews three years of the TNUA New Media Art department at Ars Electronica. In the 《Spherical Syntax》 dome programme, 《Meditation Moment》 by Chang Chia-Ning, Tsai Yu-Ting and Jin Ng builds a quiet immersive field from greyscale image and low-frequency pulse.',
       zh: '回顧北藝新媒系 2023–2025 連續三年參與林茲電子藝術節。《穹形語法》放映單元中，張家寧、蔡昱廷與黃詠仁的《冥想灰質》以灰階影像與低頻律動構築安靜的沉浸場域。',
     },
   },
