@@ -212,12 +212,11 @@ export const cv: CvSection[] = [
 
   {
     title: 'cv.exhibition',
+    // Newest first. The entries carry a year only, so the months live here:
+    // Sep 2025 (Ars Electronica, 3–7 Sep), then Jun 2025 (Infoxication).
     entries: [
       {
         year: '2025',
-        // Ars Electronica ran 3–7 Sep 2025. Placed above 《Infoxication》
-        // because this section is newest first, but that one's month is
-        // unconfirmed, so the order of the two 2025 lines may need a swap.
         // 《Meditation Moment》 is the work's own English title, per Jin.
         // Ars Electronica's listing credits the collaborating artists
         // without naming the individual works.
