@@ -4,9 +4,11 @@ import type { Localized } from '../lib/i18n';
  * One piece of press coverage.
  *
  * `title.zh` is the headline exactly as the outlet printed it; `title.en` is a
- * translation, so the English page also shows the original underneath — the
- * link lands on a Chinese page and a reader deserves to know that before they
- * click. Same house rule as the CV: proper nouns keep their original form.
+ * translation, except where the outlet printed its own English title — then
+ * that one wins. The English page shows the original underneath either way:
+ * the link lands on a Chinese page and a reader deserves to know that before
+ * they click. Same house rule as the CV — proper nouns keep their original
+ * form.
  *
  * To add an entry, drop a new object at the top. The list is ordered by hand,
  * newest first — nothing sorts it at build time.
@@ -60,18 +62,34 @@ export const press: PressEntry[] = [
   },
 
   {
-    // The listing carries no publication date or byline — only the run of the
-    // exhibition, which is what the date column shows.
-    date: '2025',
-    outlet: { en: 'Art Emperor', zh: '非池中藝術網' },
+    // The English title here is the outlet's own, not a translation of mine.
+    date: '2025-10-08',
+    outlet: { en: 'ARTouch', zh: '典藏 ARTouch' },
     title: {
-      en: 'New Taipei City Art Museum — 《Xindian Boys: Don’t Worry, Baby》',
-      zh: '新北市美術館：【新店男孩: Don’t Worry, Baby】',
+      en: 'A Transdimensional Arc of Technological Exploration: Department of New Media Art at Taipei National University of the Arts and Its 3-Year Curatorial Journey at Ars Electronica Festival',
+      zh: '從科技探索的跨維弧線，北藝新媒系在林茲電子藝術節的三年策展路徑',
     },
-    url: 'https://artemperor.tw/tidbits/18110',
+    url: 'https://artouch.com/art-views/content-191455.html',
+    byline: { en: 'By Jing-Hua Lee', zh: '撰文：李京樺' },
     note: {
-      en: 'The museum’s opening commission for its 4A gallery, 25 Apr – 27 Jul 2025: the Xindian Boys’ fifth project, made with XTRUX, folding a game engine and immersive projection into traditional media. Jin was its sound designer.',
-      zh: '新北市美術館開館委託創作，4A 展覽室，2025.04.25–07.27。新店男孩第五號計畫與 XTRUX 合作，結合遊戲引擎、沉浸式投影與傳統媒材；黃詠仁擔任聲音設計。',
+      en: 'Reviews three years of the TNUA New Media Art department at Ars Electronica. In the 《Spherical Syntax》 dome programme, 《Meditation Grey Matter》 by Chang Chia-Ning, Tsai Yu-Ting and Jin Ng builds a quiet immersive field from greyscale image and low-frequency pulse.',
+      zh: '回顧北藝新媒系 2023–2025 連續三年參與林茲電子藝術節。《穹形語法》放映單元中，張家寧、蔡昱廷與黃詠仁的《冥想灰質》以灰階影像與低頻律動構築安靜的沉浸場域。',
+    },
+  },
+
+  {
+    // CNA's press-release platform (postwrite), not its newsroom — the copy
+    // comes from the Ministry of Culture's Berlin office and C-LAB.
+    date: '2025-09-05',
+    outlet: { en: 'CNA Press Release Platform', zh: '中央社訊息平台' },
+    title: {
+      en: 'Taiwan’s presence at Ars Electronica 2025 draws wide attention, with Taiwanese artists among the award winners',
+      zh: '2025林茲電子藝術節臺灣展區多元觀點吸引關注 臺灣藝術家脫穎而出獲獎',
+    },
+    url: 'https://www.cna.com.tw/postwrite/chi/411523',
+    note: {
+      en: 'On C-LAB’s "Polyphony" programme at the festival. 《Boulder》, by XTRUX and sound artist Jin Ng, was one of six works in the "Rheometer" contemporary technology concert at Anton Bruckner University.',
+      zh: '報導 C-LAB 策劃的「異響共聲」展演計畫。XTRUX（蘇柏瑞、李畯玨、邱晨恩、曾竣偉）與聲音藝術家黃詠仁創作的《Boulder 石》為安東‧布魯克納大學「流變儀」當代科技音樂會六組作品之一。',
     },
   },
 
@@ -90,6 +108,23 @@ export const press: PressEntry[] = [
     note: {
       en: 'Part of the feature "The Politics of Imagination: Characters, Games, ACG". The closing section reads XTRUX’s 《VIVIDO》 cycle in detail — the motion-capture performance 《VIVIDO: MOVEMENT》 and the VR graffiti exhibition 《VIVIDO: re-Action》.',
       zh: '專題「想像力的政治：角色、遊戲、ACG」。文末以 XTRUX 的「VIVIDO」系列為例詳述遊戲引擎與副本空間 —— 動態捕捉演出《VIVIDO: MOVEMENT》與 VR 塗鴉展覽《VIVIDO: re-Action》。',
+    },
+  },
+
+  {
+    // Written by SETN and syndicated to Mirror Media, which is the URL Jin
+    // gave; the outlet field credits both.
+    date: '2023-09-23',
+    outlet: { en: 'SETN, via Mirror Media', zh: '三立新聞網，鏡週刊轉載' },
+    title: {
+      en: 'Taiwanese immersive works open at Spain’s L.E.V. Festival',
+      zh: '台灣「沉浸式作品」西國L.E.V.藝術節登場',
+    },
+    url: 'https://www.mirrormedia.mg/external/setn_1357534',
+    byline: { en: 'By Chien Hao-Cheng', zh: '記者簡浩正' },
+    note: {
+      en: 'On the 17th L.E.V. Festival at Matadero Madrid, where XTRUX performed live audiovisual with the British sound artist Venus Ex-Machina. The piece names Jin as one of the collective’s founding members.',
+      zh: '報導第 17 屆 L.E.V. 數位藝術節於馬德里屠宰場藝文特區，XTRUX 與英國聲音藝術家 Venus Ex-Machina 的音像現場。文中列出黃詠仁為 XTRUX 創始成員之一。',
     },
   },
 ];
