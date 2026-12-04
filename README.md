@@ -12,6 +12,7 @@ Jin Ng 的個人網站 — 以 [Astro](https://astro.build) 建置的雙語靜�
 | ---------------- | --------------------------------- |
 | 新增／修改一件作品 | `src/content/works/<名稱>.md`     |
 | 新增一筆 CV 條目   | `src/data/cv.ts`                  |
+| 新增一篇媒體報導   | `src/data/press.ts`               |
 | 新增試聽播放器     | `src/data/music.ts`               |
 | 改自我介紹、社群連結 | `src/data/site.ts`                |
 | 改介面文字（按鈕、標題） | `src/data/ui.ts`             |
@@ -92,6 +93,33 @@ description:
 
 ---
 
+## 新增一篇媒體報導
+
+打開 `src/data/press.ts`，在陣列**最上面**加一筆。陣列是手動排序的，由新到舊，
+build 時不會自動排。
+
+```ts
+{
+  date: '2026-04-28', // ISO 格式。頁面沒標日期就只填年份，例如 '2025'
+  outlet: { en: '500times, United Daily News', zh: '500輯，聯合新聞網' },
+  title: {
+    zh: '原文標題，一字不差照抄', // 媒體實際印出來的標題
+    en: 'English translation of the headline',
+  },
+  url: 'https://…',
+  byline: { en: 'By …', zh: '撰文：…' }, // 可省略，頁面沒掛名就不要寫
+  note: { en: '一兩句說明這篇在講什麼、你出現在哪裡', zh: '…' }, // 可省略
+},
+```
+
+報導多半是中文的，所以**英文頁用 `title.en` 當標題，並把 `title.zh` 原文標題
+放在下面一行**——讀者點進去之前就知道會看到一個中文頁面。中文頁只顯示原文標題。
+
+如果只有多頁專題的其中一頁提到你，網址就直接帶上 `?page=2`，
+並在那筆資料上方加一行註解說明為什麼。
+
+---
+
 ## 新增試聽播放器
 
 打開 `src/data/music.ts`，在陣列裡加一筆。每個平台的 `embed` 網址取得方式：
@@ -140,6 +168,7 @@ src/
   data/
     site.ts          個人資料、社群連結
     cv.ts            CV 條目
+    press.ts         媒體報導連結
     ui.ts            介面文字（中英對照）
   lib/
     i18n.ts          語言切換、路徑前綴、中文缺漏時回退英文

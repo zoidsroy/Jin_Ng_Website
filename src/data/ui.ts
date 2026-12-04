@@ -5,6 +5,7 @@ const strings = {
   'nav.works': { en: 'Works', zh: '作品' },
   'nav.music': { en: 'Listen', zh: '試聽' },
   'nav.cv': { en: 'CV', zh: '簡歷' },
+  'nav.press': { en: 'Press', zh: '報導' },
   'nav.contact': { en: 'Contact', zh: '聯絡' },
   'nav.menu': { en: 'Menu', zh: '選單' },
   'nav.close': { en: 'Close', zh: '關閉' },
@@ -44,6 +45,8 @@ const strings = {
   'cv.performance': { en: 'Performance', zh: '表演' },
   'cv.showMore': { en: 'Show all', zh: '顯示全部' },
   'cv.showLess': { en: 'Show less', zh: '收合' },
+
+  'press.title': { en: 'Press', zh: '媒體報導' },
 
   'music.title': { en: 'Listen', zh: '試聽' },
   'music.intro': {

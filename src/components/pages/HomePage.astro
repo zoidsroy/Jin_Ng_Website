@@ -5,6 +5,7 @@ import WorksSection from '../WorksSection.astro';
 import MusicSection from '../MusicSection.astro';
 import AboutSection from '../AboutSection.astro';
 import CvSection from '../CvSection.astro';
+import PressSection from '../PressSection.astro';
 import ContactSection from '../ContactSection.astro';
 
 import { profile } from '../../data/site';
@@ -28,5 +29,6 @@ const title = `${t(profile.name, lang)} — ${t(profile.tagline, lang)}`;
   <MusicSection lang={lang} />
   <AboutSection lang={lang} />
   <CvSection lang={lang} />
+  <PressSection lang={lang} />
   <ContactSection lang={lang} />
 </Base>
