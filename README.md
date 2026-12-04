@@ -126,7 +126,8 @@ build 時不會自動排。
 
 **Spotify** — 打開專輯／單曲／藝人頁 → 分享 → 複製連結，取出 ID 後組成
 `https://open.spotify.com/embed/<類型>/<ID>?theme=0`
-（`<類型>` 是 `album`、`track` 或 `artist`）。
+（`<類型>` 是 `album`、`track`、`artist` 或 `playlist`）。
+複製連結後面那串 `?si=…` 是分享用的追蹤參數，不要留。
 
 **SoundCloud** — 任何單曲、播放清單或個人頁網址都可以，放進 `url=` 參數即可。
 

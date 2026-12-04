@@ -24,7 +24,8 @@ export const PLATFORM_LABEL: Record<Platform, string> = {
  * To add a release, append an entry here.
  *
  * - **Spotify** — open the album/track/artist, Share → Copy link, then use
- *   `https://open.spotify.com/embed/<type>/<id>?theme=0`.
+ *   `https://open.spotify.com/embed/<type>/<id>?theme=0`. <type> is
+ *   album, track, artist or playlist; drop the `?si=` share token.
  * - **SoundCloud** — any track, set or profile URL works; put it in the
  *   `url=` parameter, URL-encoded.
  * - **Bandcamp** — the only one that can't be derived from a page URL. Open the
@@ -35,12 +36,17 @@ export const music: MusicEmbed[] = [
   {
     platform: 'spotify',
     title: {
-      en: 'Gouty Stone on Spotify',
-      zh: 'Gouty Stone — Spotify',
+      en: 'Music production credits',
+      zh: '參與過的音樂製作專案',
     },
-    href: 'https://open.spotify.com/artist/19xLIDlKwD9dLVkNOCYkFl',
+    // A playlist, not the artist page: these are records Jin produced,
+    // mixed or played on, which the Gouty Stone artist profile does not
+    // collect. The `si=` share token from the copied link is dropped —
+    // it identifies the share, not the playlist, and the embed never
+    // needed it.
+    href: 'https://open.spotify.com/playlist/6DSrTiRGfiTacc5nbnQjgS',
     embed:
-      'https://open.spotify.com/embed/artist/19xLIDlKwD9dLVkNOCYkFl?utm_source=generator&theme=0',
+      'https://open.spotify.com/embed/playlist/6DSrTiRGfiTacc5nbnQjgS?utm_source=generator&theme=0',
     height: 352,
   },
   {
