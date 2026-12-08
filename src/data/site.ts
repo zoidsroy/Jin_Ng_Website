@@ -18,15 +18,25 @@ export const site = {
 };
 
 export const profile = {
+  /**
+   * No `zh`, so `t()` falls back to English: the Chinese pages show the
+   * name and tagline in English too. He is credited as Jin Ng everywhere,
+   * and keeping the chrome in one language means only the body copy —
+   * bio, works, CV, press — switches with the locale.
+   */
   name: {
     en: 'Jin Ng',
-    zh: '黃詠仁',
   } satisfies Localized,
+
+  /**
+   * Never rendered. It feeds the Person schema's `alternateName` so a
+   * search for 黃詠仁 still reaches the site now that no page prints it.
+   */
+  nameZh: '黃詠仁',
 
   /** Also used as the meta description and OG description. */
   tagline: {
     en: 'Media Artist · Music Producer · Creative Coder',
-    zh: '媒體藝術創作者 · 音樂製作人 · 創意編程',
   } satisfies Localized,
 
   /** Alias used for the music project. */

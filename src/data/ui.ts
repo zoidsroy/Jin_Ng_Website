@@ -2,11 +2,16 @@ import type { Lang } from '../lib/i18n';
 
 /** Every string the chrome renders, in both languages. */
 const strings = {
-  'nav.works': { en: 'Works', zh: '作品' },
-  'nav.music': { en: 'Listen', zh: '試聽' },
-  'nav.cv': { en: 'CV', zh: '簡歷' },
-  'nav.press': { en: 'Press', zh: '報導' },
-  'nav.contact': { en: 'Contact', zh: '聯絡' },
+  /**
+   * The nav stays English in both locales, to match the hero's "Jin Ng".
+   * `nav.menu` and `nav.close` are not in that set: they are never seen,
+   * only read aloud by a screen reader, so they stay translated.
+   */
+  'nav.works': { en: 'Works', zh: 'Works' },
+  'nav.music': { en: 'Listen', zh: 'Listen' },
+  'nav.cv': { en: 'CV', zh: 'CV' },
+  'nav.press': { en: 'Press', zh: 'Press' },
+  'nav.contact': { en: 'Contact', zh: 'Contact' },
   'nav.menu': { en: 'Menu', zh: '選單' },
   'nav.close': { en: 'Close', zh: '關閉' },
 
