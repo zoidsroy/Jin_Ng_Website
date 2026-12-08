@@ -34,9 +34,26 @@ export const profile = {
    */
   nameZh: '黃詠仁',
 
-  /** Also used as the meta description and OG description. */
+  /**
+   * On-screen only — the hero splits it on `·` into three roles, and the
+   * About section prints it as the lede. English in both locales, like
+   * `name`. The meta description is `description` below, not this.
+   */
   tagline: {
     en: 'Media Artist · Music Producer · Creative Coder',
+  } satisfies Localized,
+
+  /**
+   * The meta, OG and Twitter description: search results and link
+   * previews, never the page itself. This one stays translated. The
+   * interface being English costs nothing on screen, where the visitor
+   * can already see what they came for — but a Chinese search result
+   * with an English snippet is where it would actually lose readers,
+   * and it is now the only place 黃詠仁 is searchable as prose.
+   */
+  description: {
+    en: 'Media Artist · Music Producer · Creative Coder',
+    zh: '黃詠仁（Jin Ng）— 媒體藝術創作者 · 音樂製作人 · 創意編程',
   } satisfies Localized,
 
   /** Alias used for the music project. */
