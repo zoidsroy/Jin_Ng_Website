@@ -1,72 +1,76 @@
-import type { Lang } from '../lib/i18n';
+import { t, type Lang, type Localized } from '../lib/i18n';
 
-/** Every string the chrome renders, in both languages. */
+/**
+ * Every string the chrome renders.
+ *
+ * A missing `zh` means the Chinese pages show the English one: the
+ * interface reads the same in both locales and only the body copy —
+ * bio, works, CV, press — switches with the language.
+ *
+ * The entries that keep a `zh` are the ones a Chinese reader meets as
+ * prose rather than as interface: labels only a screen reader speaks,
+ * and the note saying a work has no Chinese description yet.
+ */
 const strings = {
-  /**
-   * The nav stays English in both locales, to match the hero's "Jin Ng".
-   * `nav.menu` and `nav.close` are not in that set: they are never seen,
-   * only read aloud by a screen reader, so they stay translated.
-   */
-  'nav.works': { en: 'Works', zh: 'Works' },
-  'nav.music': { en: 'Listen', zh: 'Listen' },
-  'nav.cv': { en: 'CV', zh: 'CV' },
-  'nav.press': { en: 'Press', zh: 'Press' },
-  'nav.contact': { en: 'Contact', zh: 'Contact' },
+  'nav.works': { en: 'Works' },
+  'nav.music': { en: 'Listen' },
+  'nav.cv': { en: 'CV' },
+  'nav.press': { en: 'Press' },
+  'nav.contact': { en: 'Contact' },
   'nav.menu': { en: 'Menu', zh: '選單' },
   'nav.close': { en: 'Close', zh: '關閉' },
 
-  'hero.scroll': { en: 'Scroll', zh: '向下捲動' },
+  'hero.scroll': { en: 'Scroll' },
 
-  'works.title': { en: 'Selected Works', zh: '作品選輯' },
-  'works.all': { en: 'All', zh: '全部' },
+  'works.title': { en: 'Selected Works' },
+  'works.all': { en: 'All' },
   'works.filterLabel': { en: 'Filter works by type', zh: '依類型篩選作品' },
-  'works.empty': { en: 'Nothing here yet.', zh: '目前沒有作品。' },
+  'works.empty': { en: 'Nothing here yet.' },
 
-  'type.audiovisual': { en: 'AudioVisual', zh: '音像' },
-  'type.installation': { en: 'Installation', zh: '裝置與沉浸' },
-  'type.music': { en: 'Music', zh: '音樂製作' },
-  'type.curation': { en: 'Curation', zh: '策展' },
+  'type.audiovisual': { en: 'AudioVisual' },
+  'type.installation': { en: 'Installation' },
+  'type.music': { en: 'Music' },
+  'type.curation': { en: 'Curation' },
 
-  'work.back': { en: 'All works', zh: '返回作品列表' },
-  'work.year': { en: 'Year', zh: '年份' },
-  'work.role': { en: 'Type', zh: '類型' },
-  'work.credit': { en: 'Credit', zh: '製作' },
-  'work.watch': { en: 'Watch / Listen', zh: '觀看／聆聽' },
-  'work.next': { en: 'Next', zh: '下一件' },
-  'work.prev': { en: 'Previous', zh: '上一件' },
-  'work.gallery': { en: 'Gallery', zh: '圖輯' },
-  'work.videos': { en: 'Live videos', zh: '演出影像' },
-  'work.playVideo': { en: 'Play on YouTube', zh: '播放 YouTube 影片' },
+  'work.back': { en: 'All works' },
+  'work.year': { en: 'Year' },
+  'work.role': { en: 'Type' },
+  'work.credit': { en: 'Credit' },
+  'work.watch': { en: 'Watch / Listen' },
+  'work.next': { en: 'Next' },
+  'work.prev': { en: 'Previous' },
+  'work.gallery': { en: 'Gallery' },
+  'work.videos': { en: 'Live videos' },
+  'work.playVideo': { en: 'Play on YouTube' },
   'work.untranslated': {
     en: '',
     zh: '此作品尚無中文版描述，以下為英文原文。',
   },
 
-  'cv.title': { en: 'CV', zh: '簡歷' },
-  'cv.education': { en: 'Education', zh: '學歷' },
-  'cv.residency': { en: 'Art Residency', zh: '駐村' },
-  'cv.production': { en: 'Production', zh: '製作協力' },
-  'cv.exhibition': { en: 'Exhibition', zh: '展覽' },
-  'cv.performance': { en: 'Performance', zh: '表演' },
-  'cv.showMore': { en: 'Show all', zh: '顯示全部' },
-  'cv.showLess': { en: 'Show less', zh: '收合' },
+  'cv.title': { en: 'CV' },
+  'cv.education': { en: 'Education' },
+  'cv.residency': { en: 'Art Residency' },
+  'cv.production': { en: 'Production' },
+  'cv.exhibition': { en: 'Exhibition' },
+  'cv.performance': { en: 'Performance' },
+  'cv.showMore': { en: 'Show all' },
+  'cv.showLess': { en: 'Show less' },
 
-  'press.title': { en: 'Press', zh: '媒體報導' },
+  'press.title': { en: 'Press' },
 
-  'music.title': { en: 'Listen', zh: '試聽' },
+  'music.title': { en: 'Listen' },
   'music.intro': {
     en: 'Players load on demand, so nothing is fetched from these services until you ask.',
-    zh: '播放器點擊後才載入，在此之前不會向這些平台發出任何請求。',
   },
-  'music.load': { en: 'Load player', zh: '載入播放器' },
-  'music.loading': { en: 'Loading…', zh: '載入中…' },
-  'music.openOn': { en: 'Open on', zh: '前往' },
+  'music.load': { en: 'Load player' },
+  'music.loading': { en: 'Loading…' },
+  'music.openOn': { en: 'Open on' },
 
-  'about.title': { en: 'Biography', zh: '簡介' },
+  'about.title': { en: 'Biography' },
 
-  'contact.title': { en: 'Contact', zh: '聯絡' },
-  'contact.email': { en: 'Email', zh: '電子郵件' },
-  'contact.elsewhere': { en: 'Elsewhere', zh: '社群連結' },
+  'contact.title': { en: 'Contact' },
+  'contact.email': { en: 'Email' },
+  'contact.elsewhere': { en: 'Elsewhere' },
 
   'lightbox.close': { en: 'Close', zh: '關閉' },
   'lightbox.next': { en: 'Next image', zh: '下一張' },
@@ -82,13 +86,10 @@ const strings = {
     zh: '這個頁面不存在，可能已經移動位置。',
   },
   '404.home': { en: 'Back home', zh: '回首頁' },
-} as const;
+} satisfies Record<string, Localized>;
 
 export type UiKey = keyof typeof strings;
 
 export function useTranslations(lang: Lang) {
-  return (key: UiKey): string => {
-    const entry = strings[key];
-    return lang === 'zh' ? entry.zh : entry.en;
-  };
+  return (key: UiKey): string => t(strings[key], lang);
 }

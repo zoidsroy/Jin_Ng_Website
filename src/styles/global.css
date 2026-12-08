@@ -21,6 +21,18 @@
   --font-cjk: 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', 'Hiragino Sans TC', sans-serif;
   --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Roboto Mono', Menlo, monospace;
 
+  /* Interface serif — headings and nav. Baskerville Old Face is a Windows
+     system font: it ships with Office, so it is on most Windows machines
+     and almost no others, and nothing is downloaded for it. The fallbacks
+     are the nearest Baskerville each platform already has — Baskerville
+     and Hoefler Text on macOS and iOS, Georgia everywhere else. The CJK
+     faces are last so a Chinese work title still has glyphs: a font stack
+     resolves per character, not per element. */
+  --font-display:
+    'Baskerville Old Face', Baskerville, 'Hoefler Text', Georgia,
+    'Times New Roman', 'Source Han Serif TC', 'Noto Serif TC', 'PingFang TC',
+    'Microsoft JhengHei', serif;
+
   /* Fluid display sizes — clamp(min, preferred, max).
      Kept deliberately restrained: the work images carry the page, and type
      that competes with them for attention makes the grid read as busy. */
@@ -84,6 +96,7 @@ h2,
 h3,
 h4 {
   margin: 0;
+  font-family: var(--font-display);
   font-weight: var(--weight-heading);
   /* Lighter strokes need less negative tracking or the letters collide. */
   letter-spacing: -0.02em;
@@ -91,11 +104,14 @@ h4 {
   text-wrap: balance;
 }
 
+/* Only the tracking changes: CJK glyphs want air where Latin wants none.
+   The family is left alone so an English heading on a Chinese page still
+   gets the display serif — which is now every heading except a work's
+   own title. */
 :lang(zh) h1,
 :lang(zh) h2,
 :lang(zh) h3 {
   letter-spacing: 0.01em;
-  font-family: var(--font-sans), var(--font-cjk);
 }
 
 p {
