@@ -79,7 +79,9 @@ const display = (date: string) => date.replaceAll('-', '.');
   }
 
   .press__title {
-    font-size: var(--step-1);
+    /* Stepped up with the rest of the display serif — see the note on the
+       header's nav for why the face needs it. */
+    font-size: var(--step-2);
     font-weight: var(--weight-strong);
     /* Headlines are long and this column is wide — let them wrap normally
        rather than balance into a ragged stack of short lines. */

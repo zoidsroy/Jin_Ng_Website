@@ -84,6 +84,11 @@ const href = localePath(`/works/${work.id}`, lang);
   }
 
   .card__title {
+    /* Back to the sans. It stays an h3 — the grid needs real headings for
+       the document outline — but the serif is the voice of the chrome,
+       and the cards are where the work speaks. Set in Baskerville they
+       read as captions on the images rather than titles of pieces. */
+    font-family: var(--font-sans);
     font-size: var(--step-1);
     font-weight: var(--weight-heading);
     transition: color 0.25s var(--ease);
