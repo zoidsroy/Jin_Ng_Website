@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" role="img" aria-label="Jin Ng">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" role="img">
+  <title>Jin Ng</title>
   <!--
     The mark fills the canvas edge to edge at tab size, so the source's
     own margin is kept rather than trimmed: a favicon that touches the
