@@ -13,11 +13,11 @@
   --fg-faint: rgb(240 241 243 / 0.38);
   --line: rgb(240 241 243 / 0.12);
   --line-strong: rgb(240 241 243 / 0.24);
-  --accent: #ff1919;
-  /* The tint behind an active chip. Back up to 0.16 with the red: a
-     saturated hue at 0.1 on this ground barely registers, where pale
-     ink at the same alpha was already too loud. */
-  --accent-dim: rgb(255 25 25 / 0.16);
+  --accent: #d03523;
+  /* The tint behind an active chip. 0.16 suits a saturated hue; pale
+     ink at the same alpha was too loud, which is why this moves with
+     the accent rather than sitting at a fixed value. */
+  --accent-dim: rgb(208 53 35 / 0.18);
 
   /* --- type -------------------------------------------------------------- */
   --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -156,9 +156,10 @@ button {
 
 ::selection {
   background: var(--accent);
-  /* Near-black, not white. Against #ff1919 it is the more legible of the
-     two — a saturated red is darker than it looks. */
-  color: var(--bg);
+  /* White again. #d03523 is dark enough that white clears it by more
+     than the page's own near-black does — this flips with the accent's
+     lightness, so it is worth re-checking on every swap. */
+  color: #fff;
 }
 
 /* --- shared primitives --------------------------------------------------- */
@@ -250,7 +251,7 @@ button {
   left: 0;
   padding: 0.6rem 1rem;
   background: var(--accent);
-  color: var(--bg);
+  color: #fff;
   z-index: 200;
   transform: translateY(-120%);
 }
