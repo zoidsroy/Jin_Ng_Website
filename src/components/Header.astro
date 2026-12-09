@@ -102,9 +102,12 @@ const links = [
 
   .site-header__brand {
     /* One step up from the nav links: small type still needs some weight. */
+    font-family: var(--font-display);
     font-weight: var(--weight-strong);
-    letter-spacing: -0.01em;
-    font-size: var(--step-1);
+    /* Caps again, and small caps need more air than the hero's. */
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: var(--step-2);
     transition: color 0.25s var(--ease);
   }
 
@@ -124,7 +127,12 @@ const links = [
   }
 
   .site-header__list a {
-    font-size: var(--step-0);
+    font-family: var(--font-display);
+    /* Two steps up from where a sans nav would sit. Baskerville Old Face
+       has a much smaller x-height than Inter, so the same em renders a
+       size smaller than it measures — the bump buys back what the face
+       gives away, it is not a louder nav. */
+    font-size: var(--step-2);
     color: var(--fg-dim);
   }
 
@@ -216,6 +224,7 @@ const links = [
     }
 
     .site-menu__list a {
+      font-family: var(--font-display);
       font-size: var(--step-2);
       font-weight: var(--weight-heading);
       letter-spacing: -0.015em;

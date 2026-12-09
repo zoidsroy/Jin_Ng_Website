@@ -59,7 +59,7 @@ export const music: MusicEmbed[] = [
     embed:
       'https://w.soundcloud.com/player/?url=' +
       encodeURIComponent('https://soundcloud.com/goutystone') +
-      '&color=%23ff4b35&auto_play=true&hide_related=true&show_comments=false' +
+      '&color=%23d03523&auto_play=true&hide_related=true&show_comments=false' +
       '&show_user=true&show_reposts=false&show_teaser=false&visual=false',
     height: 340,
   },
@@ -74,7 +74,7 @@ export const music: MusicEmbed[] = [
     // release; 120px is the height Bandcamp reports for this player size.
     embed:
       'https://bandcamp.com/EmbeddedPlayer/track=2938505003/size=large/' +
-      'bgcol=333333/linkcol=ff4b35/artwork=small/tracklist=false/transparent=true/',
+      'bgcol=333333/linkcol=d03523/artwork=small/tracklist=false/transparent=true/',
     height: 120,
   },
 ];
