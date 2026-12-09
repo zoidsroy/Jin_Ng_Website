@@ -26,12 +26,8 @@ const works = await getSortedWorks();
  * perhaps twenty characters — everything after the dash was cut off
  * anyway. The meta description still carries them, which is the line a
  * search result prints underneath.
- *
- * Uppercased here rather than in the data, so the Person schema, the alt
- * text and the hero markup all still say Jin Ng — only the tab and the
- * search headline shout, matching the wordmark in the header.
  */
-const title = t(profile.name, lang).toUpperCase();
+const title = t(profile.name, lang);
 ---
 
 <Base lang={lang} title={title} transparentHeader>
