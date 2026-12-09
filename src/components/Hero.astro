@@ -55,7 +55,13 @@ const worksHref = `${localePath('/', lang) === '/' ? '' : localePath('/', lang)}
   .hero__name {
     font-size: var(--step-4);
     font-weight: var(--weight-display);
-    letter-spacing: -0.025em;
+    /* Set in caps. Tracking has to turn positive to match: the negative
+       value that stops lowercase drifting apart jams capitals into each
+       other, and Baskerville's caps are wide to begin with. Uppercase is
+       styling, not the name — the markup still says "Jin Ng", so a screen
+       reader speaks it and a copy-paste carries it. */
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
     line-height: 1;
     margin-bottom: 1.5rem;
   }

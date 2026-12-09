@@ -12,7 +12,7 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="shell site-footer__inner">
-    <span>{t(profile.name, lang)} © {year}</span>
+    <span class="site-footer__name">{t(profile.name, lang)} © {year}</span>
     <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
   </div>
 </footer>
@@ -32,5 +32,11 @@ const year = new Date().getFullYear();
     font-size: var(--step--1);
     letter-spacing: 0.06em;
     color: var(--fg-faint);
+  }
+
+  /* Only the name goes up: the email beside it is an address, and
+     shouting an address makes it read as a different one. */
+  .site-footer__name {
+    text-transform: uppercase;
   }
 </style>
