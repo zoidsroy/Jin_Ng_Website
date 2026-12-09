@@ -1,7 +1,9 @@
 /* ==========================================================================
    Jin Ng — design tokens & base
-   Palette is sampled from the background video: cool near-black ground,
-   slate-blue mids, and the hot red glow as the single accent.
+   Palette is sampled from the background video: cool near-black ground
+   and slate-blue mids. The accent is near-white: hover, focus and the
+   active state read as the page brightening rather than as a second
+   colour entering it.
    ========================================================================== */
 
 :root {
@@ -13,8 +15,11 @@
   --fg-faint: rgb(240 241 243 / 0.38);
   --line: rgb(240 241 243 / 0.12);
   --line-strong: rgb(240 241 243 / 0.24);
-  --accent: #ff4b35;
-  --accent-dim: rgb(255 75 53 / 0.16);
+  --accent: #eeeeee;
+  /* The tint behind an active chip. Pale ink carries further than the
+     red did at the same alpha, so this sits lower than the 0.16 it
+     replaces — otherwise the fill competes with the label on top. */
+  --accent-dim: rgb(238 238 238 / 0.1);
 
   /* --- type -------------------------------------------------------------- */
   --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -153,7 +158,9 @@ button {
 
 ::selection {
   background: var(--accent);
-  color: #fff;
+  /* Flipped with the accent: white on near-white was readable while the
+     accent was red, and is not now. */
+  color: var(--bg);
 }
 
 /* --- shared primitives --------------------------------------------------- */
@@ -245,7 +252,7 @@ button {
   left: 0;
   padding: 0.6rem 1rem;
   background: var(--accent);
-  color: #fff;
+  color: var(--bg);
   z-index: 200;
   transform: translateY(-120%);
 }
