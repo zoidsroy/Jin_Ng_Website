@@ -20,7 +20,14 @@ const { lang } = Astro.props;
 
 const works = await getSortedWorks();
 
-const title = `${t(profile.name, lang)} — ${t(profile.tagline, lang)}`;
+/**
+ * The name alone. The roles used to ride along here, but the title is
+ * the browser tab label as well as the search headline, and a tab shows
+ * perhaps twenty characters — everything after the dash was cut off
+ * anyway. The meta description still carries them, which is the line a
+ * search result prints underneath.
+ */
+const title = t(profile.name, lang);
 ---
 
 <Base lang={lang} title={title} transparentHeader>
