@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" role="img" aria-label="Jin Ng">
+  <!--
+    The mark fills the canvas edge to edge at tab size, so the source's
+    own margin is kept rather than trimmed: a favicon that touches the
+    frame reads as noise.
+
+    `fill` follows the browser's theme instead of being fixed white. A
+    white mark on a transparent ground disappears against a light tab
+    strip, which is what the PNG does; here the light case inks it in
+    the page's own near-black. Browsers that ignore the query get the
+    white in the `fill` attribute, which suits the dark default.
+  -->
+  <style>
+    .mark { fill: #ffffff }
+    @media (prefers-color-scheme: light) { .mark { fill: #08090b } }
+  </style>
+  <g class="mark" fill="#ffffff">
+    <path d="M241.931 249.999 C241.933 207.533 306.168 177.386 373.084 190.763 C415.401 199.222 443.973 223.122 443.973 250.001 C443.973 280.417 408.502 304.514 363.784 310.825 L340.498 296.799 C346.407 296.549 352.387 295.857 358.33 294.678 C387.912 288.813 408.125 272.222 408.125 253.405 C408.125 223.605 359.245 202.874 312.552 212.133 C284.768 217.641 260.339 232.669 258.069 250.059 L258.067 250.059 C258.066 292.525 193.832 322.614 126.916 309.237 C84.599 300.778 56.027 276.878 56.027 249.999 C56.027 219.583 91.498 195.486 136.216 189.175 L159.502 203.201 C153.593 203.451 147.613 204.143 141.67 205.322 C112.088 211.187 91.875 227.778 91.875 246.595 C91.875 276.395 140.755 297.126 187.448 287.867 C215.232 282.359 239.659 267.389 241.93 249.999 Z"/>
+    <polygon points="241.931,250.057 250,43.814 258.069,250.057 250,456.186"/>
+    <circle cx="168.62" cy="250" r="12.315"/>
+  </g>
+</svg>
