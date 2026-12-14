@@ -16,7 +16,7 @@ gallery:
 link: https://youtu.be/khY2bzylC8E
 description:
   en: |
-    Gouty Stone is an experimental electronic sound project launched by media artist Huang Yung-Jen, with works often focusing on the impact of immersive media and virtual reality on contemporary life.
+    Gouty Stone is an experimental electronic sound project launched by media artist Jin Ng, with works often focusing on the impact of immersive media and virtual reality on contemporary life.
 
     This piece, created in 2023, is a collaborative immersive media work by Gouty Stone and artist Yu-Ting Tsai, presented in the dome projection space of Future Vision Lab (C-LAB). It was also featured in September 2025 as part of the Dome Project at the Ars Electronica Festival in Linz, Austria.
 ---
