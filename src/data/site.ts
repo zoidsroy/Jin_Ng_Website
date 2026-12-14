@@ -67,13 +67,13 @@ export const profile = {
   alias: 'Gouty Stone',
 
   bio: {
-    en: `Jin Ng is a nickname, taken from the Taiwanese reading of his name; he also releases music as Gouty Stone. Born Huang Yung-Jen (黃詠仁) in 1997 in Kaohsiung, Taiwan, he graduated from the Department of Applied Music, Aletheia University in 2019, majoring in composition, and is currently studying at the New Media Art graduate program, Taipei National University of the Arts.
+    en: `Jin Ng, also known as Gouty Stone, was born in 1997 in Kaohsiung, Taiwan. He graduated from the Department of Applied Music, Aletheia University in 2019, majoring in composition, and is currently studying at the New Media Art graduate program, Taipei National University of the Arts.
 
 He has been thinking about New Music-Theater and musique concrète. Recently he has also paid more attention to the relationship between sound culture and sound symbols in contemporary society, and tries to reflect an East Asian perspective on the information generation through his work.
 
 In 2020 he joined the XTRUX new media art team, where he is responsible for sound design and the development of game engines and interactive technologies. He has previously been involved in content production for Taiwanese artists Su Hui-Yu, Chen Yi and Li Yi-Fan, and collaborated with XTRUX for live audio/visual performances at Ars Electronica Linz and L.E.V Festival (Matadero Madrid, Spain).`,
 
-    zh: `本名黃詠仁，Jin Ng 是台語讀音的綽號，音樂作品則以 Gouty Stone 為名發表。1997 年出生於高雄，2019 年畢業於真理大學音樂應用學系，主修理論作曲，目前就讀於國立臺北藝術大學新媒體藝術研究所。
+    zh: `1997 年出生於高雄，2019 年畢業於真理大學音樂應用學系，主修理論作曲，目前就讀於國立臺北藝術大學新媒體藝術研究所。
 
 創作脈絡從作曲家 Mauricio Kagel 的新音樂劇場與具象音樂的脈絡進行思考，嘗試將其延伸至網路文化與數位媒材在創作中發展。近年亦關注當代社會中聲音文化與聲音符號的關係，試圖在作品中反映資訊世代的東亞視角。
 
