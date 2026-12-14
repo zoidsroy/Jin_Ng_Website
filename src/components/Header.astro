@@ -101,12 +101,15 @@ const links = [
   }
 
   .site-header__brand {
-    /* One step up from the nav links: small type still needs some weight. */
+    /* The same letterform as the hero's name, only smaller: weight and
+       tracking are copied from it so the wordmark reads as that name set
+       small, rather than as a second, bolder version of it. Size is the
+       one thing that differs — this is chrome, not the title. */
     font-family: var(--font-display);
-    font-weight: var(--weight-strong);
-    /* Caps again, and small caps need more air than the hero's. */
+    font-weight: var(--weight-display);
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.02em;
+    line-height: 1;
     font-size: var(--step-2);
     transition: color 0.25s var(--ease);
   }
