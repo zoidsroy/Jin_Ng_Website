@@ -39,7 +39,7 @@ export const profile = {
    * name, which is what a festival programme or a university record is
    * likely to carry. The bio prints it in prose; this is the machine copy.
    */
-  nameRomanized: 'Huang YungJen',
+  nameRomanized: 'Huang Yung-Jen',
 
   /**
    * On-screen only — the hero splits it on `·` into three roles, and the
@@ -67,7 +67,7 @@ export const profile = {
   alias: 'Gouty Stone',
 
   bio: {
-    en: `Jin Ng is a nickname, taken from the Taiwanese reading of his name; he also releases music as Gouty Stone. Born Huang YungJen (黃詠仁) in 1997 in Kaohsiung, Taiwan, he graduated from the Department of Applied Music, Aletheia University in 2019, majoring in composition, and is currently studying at the New Media Art graduate program, Taipei National University of the Arts.
+    en: `Jin Ng is a nickname, taken from the Taiwanese reading of his name; he also releases music as Gouty Stone. Born Huang Yung-Jen (黃詠仁) in 1997 in Kaohsiung, Taiwan, he graduated from the Department of Applied Music, Aletheia University in 2019, majoring in composition, and is currently studying at the New Media Art graduate program, Taipei National University of the Arts.
 
 He has been thinking about New Music-Theater and musique concrète. Recently he has also paid more attention to the relationship between sound culture and sound symbols in contemporary society, and tries to reflect an East Asian perspective on the information generation through his work.
 
