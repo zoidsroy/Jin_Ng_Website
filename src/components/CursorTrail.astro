@@ -1,6 +1,6 @@
 ---
 /**
- * A chrome blob that drags along behind the pointer.
+ * The site mark in liquid chrome, dragging along behind the pointer.
  *
  * The native cursor is left alone. Replacing it is the usual way to do
  * this, but it costs more than it looks: the system cursor changes shape
@@ -13,71 +13,80 @@
 ---
 
 <div class="cursor" aria-hidden="true" data-cursor>
-  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <!--
         Chrome is a gradient with hard bands, not a smooth one: the eye
         reads an abrupt light-to-dark flip as a reflected horizon, and
-        that is what separates metal from plastic. The stops are placed
-        off-centre so the horizon sits above the middle, as it does on a
-        ball bearing lit from above.
+        that is what separates metal from plastic. The axis is tilted so
+        the horizon crosses the mark diagonally rather than cutting it
+        in half.
       -->
-      <linearGradient id="cursor-chrome" x1="0.15" y1="0" x2="0.6" y2="1">
-        <stop offset="0%" stop-color="#f7f9ff" />
-        <stop offset="20%" stop-color="#aab3c4" />
-        <stop offset="33%" stop-color="#3b414d" />
-        <stop offset="41%" stop-color="#11141a" />
-        <stop offset="47%" stop-color="#8d97a8" />
-        <stop offset="53%" stop-color="#ffffff" />
-        <stop offset="62%" stop-color="#e6eaf2" />
-        <stop offset="72%" stop-color="#555d6c" />
-        <stop offset="84%" stop-color="#1b1f26" />
-        <stop offset="94%" stop-color="#9fa8b8" />
-        <stop offset="100%" stop-color="#edf1f8" />
+      <linearGradient id="cursor-chrome" x1="0.1" y1="0" x2="0.7" y2="1">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="18%" stop-color="#b9c2d2" />
+        <stop offset="31%" stop-color="#434a58" />
+        <stop offset="39%" stop-color="#171b22" />
+        <stop offset="45%" stop-color="#9aa4b4" />
+        <stop offset="51%" stop-color="#ffffff" />
+        <stop offset="61%" stop-color="#dfe5ee" />
+        <stop offset="71%" stop-color="#5a6374" />
+        <stop offset="82%" stop-color="#20242c" />
+        <stop offset="92%" stop-color="#aab3c3" />
+        <stop offset="100%" stop-color="#f4f7fc" />
       </linearGradient>
 
-      <!-- The blown highlight that sells a curved surface. -->
-      <radialGradient id="cursor-gloss" cx="0.33" cy="0.26" r="0.42">
-        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
-        <stop offset="55%" stop-color="#ffffff" stop-opacity="0.18" />
-        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-      </radialGradient>
-
-      <!-- The acid part: a turbulence field pushes the outline around,
-           and the frequency drifts so the blob never settles into one
-           shape. Small enough that the bands survive the warp. -->
-      <filter id="cursor-acid" x="-25%" y="-25%" width="150%" height="150%">
+      <filter id="cursor-liquid" x="-35%" y="-35%" width="170%" height="170%">
+        <!-- Liquid: a low-frequency field pushes the outline around, and
+             the frequency drifts so the mark never settles into one
+             shape. Kept low — the vertical stroke is thin, and a hard
+             push tears it in two. -->
         <feTurbulence
           type="fractalNoise"
-          baseFrequency="0.016"
+          baseFrequency="0.004"
           numOctaves="2"
-          seed="7"
-          result="noise"
+          seed="11"
+          result="flow"
         >
           <animate
             attributeName="baseFrequency"
-            dur="11s"
-            values="0.012;0.026;0.012"
+            dur="14s"
+            values="0.0032;0.0068;0.0032"
             repeatCount="indefinite"
           />
         </feTurbulence>
         <feDisplacementMap
           in="SourceGraphic"
-          in2="noise"
-          scale="9"
+          in2="flow"
+          scale="26"
           xChannelSelector="R"
           yChannelSelector="G"
+          result="warped"
         />
+
+        <!-- Grain: a second, much finer field, flattened to grey and laid
+             over the metal. Overlay rather than plain alpha, so it eats
+             into the dark bands and burns out the light ones instead of
+             fogging the whole thing evenly. -->
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="3" result="grain" />
+        <feColorMatrix
+          in="grain"
+          type="matrix"
+          values="0 0 0 0 0.5
+                  0 0 0 0 0.5
+                  0 0 0 0 0.5
+                  0 0 0 0.55 0"
+          result="greyGrain"
+        />
+        <feComposite in="greyGrain" in2="warped" operator="in" result="grainClipped" />
+        <feBlend in="warped" in2="grainClipped" mode="overlay" />
       </filter>
     </defs>
 
-    <g filter="url(#cursor-acid)">
-      <circle cx="50" cy="50" r="33" fill="url(#cursor-chrome)" />
-      <!-- Rim: dark on the lit side, bright on the shadow side. That
-           inversion is what makes an edge look turned rather than cut. -->
-      <circle cx="50" cy="50" r="33" fill="none" stroke="#05070b" stroke-opacity="0.55" stroke-width="2" />
-      <circle cx="50" cy="51.5" r="32" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.2" />
-      <ellipse cx="50" cy="50" rx="33" ry="33" fill="url(#cursor-gloss)" />
+    <g fill="url(#cursor-chrome)" filter="url(#cursor-liquid)">
+      <path d="M241.931 249.999 C241.933 207.533 306.168 177.386 373.084 190.763 C415.401 199.222 443.973 223.122 443.973 250.001 C443.973 280.417 408.502 304.514 363.784 310.825 L340.498 296.799 C346.407 296.549 352.387 295.857 358.33 294.678 C387.912 288.813 408.125 272.222 408.125 253.405 C408.125 223.605 359.245 202.874 312.552 212.133 C284.768 217.641 260.339 232.669 258.069 250.059 L258.067 250.059 C258.066 292.525 193.832 322.614 126.916 309.237 C84.599 300.778 56.027 276.878 56.027 249.999 C56.027 219.583 91.498 195.486 136.216 189.175 L159.502 203.201 C153.593 203.451 147.613 204.143 141.67 205.322 C112.088 211.187 91.875 227.778 91.875 246.595 C91.875 276.395 140.755 297.126 187.448 287.867 C215.232 282.359 239.659 267.389 241.93 249.999 Z" />
+      <polygon points="241.931,250.057 250,43.814 258.069,250.057 250,456.186" />
+      <circle cx="168.62" cy="250" r="12.315" />
     </g>
   </svg>
 </div>
@@ -87,8 +96,8 @@
     position: fixed;
     top: 0;
     left: 0;
-    width: 62px;
-    height: 62px;
+    width: 58px;
+    height: 58px;
     /* Above everything, including the lightbox, and inert: it must never
        swallow a click meant for the page underneath. */
     z-index: 999;
@@ -149,7 +158,7 @@
     let targetScale = 1;
     let running = false;
 
-    const HALF = 31; // half the element's box, to centre it on the pointer
+    const HALF = 29; // half the element's box, to centre it on the pointer
 
     // The turbulence is a SMIL animation, and it re-renders the filter
     // every frame for as long as it runs — including while the pointer
@@ -169,10 +178,13 @@
       const speed = Math.hypot(dx, dy);
       if (speed > 1) {
         // Point the long axis along the direction of travel and squash
+        // it across. Gentler than it would be for a disc: the mark already
+        // runs the full height of its box, so a hard stretch throws a very
+        // long spike across the page.
         // the other one. Liquid keeps its volume; a blob that only grew
         // would read as a balloon.
         angle = (Math.atan2(dy, dx) * 180) / Math.PI;
-        stretch = Math.min(1 + speed / 110, 1.85);
+        stretch = Math.min(1 + speed / 190, 1.4);
       } else {
         stretch += (1 - stretch) * 0.1;
       }
@@ -223,7 +235,7 @@
       const hot = (event.target as Element)?.closest?.(
         'a, button, [role="button"], input, summary',
       );
-      targetScale = hot ? 1.5 : 1;
+      targetScale = hot ? 1.25 : 1;
       if (hot) el.dataset.hot = '';
       else delete el.dataset.hot;
       start();
