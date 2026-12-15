@@ -1,6 +1,6 @@
 ---
 /**
- * A beveled arrow, shattered and grained, dragging behind the pointer.
+ * A beveled arrow, chipped and grained, dragging behind the pointer.
  *
  * The native cursor is left alone. Replacing it is the usual way to do
  * this, but it costs more than it looks: the system cursor changes shape
@@ -16,52 +16,58 @@
   <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <linearGradient id="cur-face" x1="0.1" y1="0" x2="0.8" y2="1">
-        <stop offset="0%" stop-color="#9ea1ad"/>
-        <stop offset="13%" stop-color="#3a3c45"/>
-        <stop offset="34%" stop-color="#121318"/>
-        <stop offset="52%" stop-color="#6e717e"/>
-        <stop offset="60%" stop-color="#1d1f25"/>
-        <stop offset="86%" stop-color="#4b4e59"/>
+        <stop offset="0%" stop-color="#9ea1ad"/><stop offset="13%" stop-color="#3a3c45"/>
+        <stop offset="34%" stop-color="#121318"/><stop offset="52%" stop-color="#6e717e"/>
+        <stop offset="60%" stop-color="#1d1f25"/><stop offset="86%" stop-color="#4b4e59"/>
         <stop offset="100%" stop-color="#15161b"/>
       </linearGradient>
       <linearGradient id="cur-bevel" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#ffffff"/>
-        <stop offset="45%" stop-color="#b9bcc8"/>
+        <stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#b9bcc8"/>
         <stop offset="100%" stop-color="#5a5d68"/>
       </linearGradient>
+
       <!--
-        Shattered, not liquid: `turbulence` rather than `fractalNoise`
-        gives a cellular field with hard veins, so displacing by it chews
-        the outline into facets instead of melting it. Static — nothing
-        animates, so the shape stays the shape a reader aims with.
+        The breakage is geometry, not a filter. A displacement map at
+        cursor size moves the edge by a pixel or so and simply reads as
+        fuzz; these are holes cut out of the shape, so a chip is the
+        same chip at 26px as at 300px.
+      -->
+      <mask id="cur-chips">
+        <rect x="-20" y="-20" width="140" height="140" fill="#fff"/>
+        <path d="M52 17 L60 22 L49 23 Z" fill="#000"/>
+        <path d="M41 31 L47 36 L38 37 Z" fill="#000"/>
+        <path d="M86 70 L92 78 L80 74 Z" fill="#000"/>
+        <path d="M84 90 L90 96 L76 95 Z" fill="#000"/>
+        <path d="M22 50 L28 57 L18 58 Z" fill="#000"/>
+        <path d="M62 88 L70 94 L58 95 Z" fill="#000"/>
+        <path d="M31 24 L37 27 L30 29 Z" fill="#000"/>
+        <path d="M70 56 L76 62 L66 60 Z" fill="#000"/>
+      </mask>
+
+      <!--
+        What is left for the filter: a shallow, coarse field that facets
+        the cut edges, and a fine grain. Both kept light — the point of
+        this pass is a hard edge, and anything stronger softens it back
+        into a smudge.
       -->
       <filter id="cur-broken" x="-35%" y="-35%" width="175%" height="175%">
-        <feTurbulence type="turbulence" baseFrequency="0.055" numOctaves="4" seed="19" result="shatter"/>
-        <feDisplacementMap in="SourceGraphic" in2="shatter" scale="6"
+        <feTurbulence type="turbulence" baseFrequency="0.045" numOctaves="2" seed="19" result="shatter"/>
+        <feDisplacementMap in="SourceGraphic" in2="shatter" scale="2"
           xChannelSelector="R" yChannelSelector="B" result="chipped"/>
-        <!-- Grain, far finer and far harder than a film grain: the alpha
-             is pushed past 1 and then biased down, which clips the field
-             into specks instead of a fog. -->
         <feTurbulence type="fractalNoise" baseFrequency="2.6" numOctaves="4" seed="5" result="grain"/>
         <feColorMatrix in="grain" type="matrix"
-          values="0 0 0 0 0.6  0 0 0 0 0.6  0 0 0 0 0.65  0 0 0 0.9 -0.1" result="speck"/>
+          values="0 0 0 0 0.6  0 0 0 0 0.6  0 0 0 0 0.65  0 0 0 0.75 -0.12" result="speck"/>
         <feComposite in="speck" in2="chipped" operator="in" result="speckClipped"/>
-        <feBlend in="chipped" in2="speckClipped" mode="hard-light" result="grained"/>
-        <!-- A hair of dark spread, so the arrow keeps its edge over a
-             bright photograph as well as over the page. -->
-        <feDropShadow dx="1.5" dy="2" stdDeviation="1.4" flood-color="#000" flood-opacity="0.8"/>
+        <feBlend in="chipped" in2="speckClipped" mode="hard-light"/>
+        <feDropShadow dx="1" dy="1.4" stdDeviation="0.7" flood-color="#000" flood-opacity="0.8"/>
       </filter>
     </defs>
-    <g filter="url(#cur-broken)">
-      <!-- Head and body in one outline: tip at the top left, two barbs,
-           then a tapering sweep down to the tail. -->
-      <path d="M8 10 L56 20 L40 33 C68 50 82 70 87 93 L57 95 C54 73 45 56 30 41 L24 56 Z"
+    <g filter="url(#cur-broken)" mask="url(#cur-chips)">
+      <path d="M4 4 Q36 8 58 20 Q48 27 41 32 C68 50 82 70 87 93 L57 95 C54 73 45 56 30 41 Q26 50 20 58 Q10 34 4 4 Z"
             fill="url(#cur-face)"/>
-      <path d="M40 33 C68 50 82 70 87 93 L80 93 C74 71 62 52 36 37 Z"
-            fill="url(#cur-bevel)" opacity="0.55"/>
-      <!-- The lit flanks of the bevel, along the two top-left edges. -->
-      <path d="M8 10 L56 20 L51 26 L15 16 Z" fill="url(#cur-bevel)"/>
-      <path d="M8 10 L24 56 L28 50 L13 14 Z" fill="url(#cur-bevel)" opacity="0.75"/>
+      <path d="M4 4 Q36 8 58 20 L52 26 Q32 15 12 11 Z" fill="url(#cur-bevel)"/>
+      <path d="M4 4 Q10 34 20 58 L25 51 Q15 29 11 10 Z" fill="url(#cur-bevel)" opacity="0.75"/>
+      <path d="M41 32 C68 50 82 70 87 93 L80 93 C74 71 62 52 37 36 Z" fill="url(#cur-bevel)" opacity="0.55"/>
     </g>
   </svg>
 </div>
