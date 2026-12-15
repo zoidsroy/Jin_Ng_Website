@@ -35,14 +35,14 @@
         the outline into facets instead of melting it. Static — nothing
         animates, so the shape stays the shape a reader aims with.
       -->
-      <filter id="cur-broken" x="-25%" y="-25%" width="155%" height="155%">
-        <feTurbulence type="turbulence" baseFrequency="0.09" numOctaves="4" seed="19" result="shatter"/>
-        <feDisplacementMap in="SourceGraphic" in2="shatter" scale="2.4"
+      <filter id="cur-broken" x="-35%" y="-35%" width="175%" height="175%">
+        <feTurbulence type="turbulence" baseFrequency="0.055" numOctaves="4" seed="19" result="shatter"/>
+        <feDisplacementMap in="SourceGraphic" in2="shatter" scale="6"
           xChannelSelector="R" yChannelSelector="B" result="chipped"/>
         <!-- Grain, far finer and far harder than a film grain: the alpha
              is pushed past 1 and then biased down, which clips the field
              into specks instead of a fog. -->
-        <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="4" seed="5" result="grain"/>
+        <feTurbulence type="fractalNoise" baseFrequency="2.6" numOctaves="4" seed="5" result="grain"/>
         <feColorMatrix in="grain" type="matrix"
           values="0 0 0 0 0.6  0 0 0 0 0.6  0 0 0 0 0.65  0 0 0 0.9 -0.1" result="speck"/>
         <feComposite in="speck" in2="chipped" operator="in" result="speckClipped"/>
@@ -62,8 +62,6 @@
       <!-- The lit flanks of the bevel, along the two top-left edges. -->
       <path d="M8 10 L56 20 L51 26 L15 16 Z" fill="url(#cur-bevel)"/>
       <path d="M8 10 L24 56 L28 50 L13 14 Z" fill="url(#cur-bevel)" opacity="0.75"/>
-      <!-- Four-point sparkle, on the brightest corner. -->
-      <path d="M19 15 L21 22 L28 24 L21 26 L19 33 L17 26 L10 24 L17 22 Z" fill="#fff"/>
     </g>
   </svg>
 </div>
@@ -82,8 +80,8 @@
     position: fixed;
     top: 0;
     left: 0;
-    width: 46px;
-    height: 46px;
+    width: 26px;
+    height: 26px;
     /* Above everything, including the lightbox, and inert: it must never
        swallow a click meant for the page underneath. */
     z-index: 999;
@@ -152,8 +150,8 @@
     // The arrow's tip, as a fraction of the box, matching the first
     // point of the outline. The pointer sits on the tip, not on the
     // middle of the artwork, so a click lands where the arrow points.
-    const TIP_X = 46 * 0.08;
-    const TIP_Y = 46 * 0.1; // half the element's box, to centre it on the pointer
+    const TIP_X = 26 * 0.08;
+    const TIP_Y = 26 * 0.1; // half the element's box, to centre it on the pointer
 
     function frame() {
       const dx = targetX - x;
