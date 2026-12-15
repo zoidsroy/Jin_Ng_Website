@@ -67,17 +67,17 @@ export const profile = {
   alias: 'Gouty Stone',
 
   bio: {
-    en: `Jin Ng, also known as Gouty Stone, was born in 1997 in Kaohsiung, Taiwan. He graduated from the Department of Applied Music, Aletheia University in 2019, majoring in composition, and is currently studying at the New Media Art graduate program, Taipei National University of the Arts.
+    en: `Jin Ng (b. 1997, Kaohsiung, Taiwan) is a media and sound artist working across sound art, immersive media and live performance. He majored in music composition as an undergraduate, studying with Professors Chen Mao-Shuen and Tung Chao-Min, which grounded him in harmony, orchestration and the language of contemporary music. He is now in the graduate program of the Department of New Media Art at Taipei National University of the Arts, where his practice has moved from composition toward hybrid-media experiments centred on sound, spanning moving image, installation, interactive technology and immersive presentation.
 
-He has been thinking about New Music-Theater and musique concrète. Recently he has also paid more attention to the relationship between sound culture and sound symbols in contemporary society, and tries to reflect an East Asian perspective on the information generation through his work.
+His work grows out of musique concrète, music theatre and sound art. It asks how sound generates narrative within everyday objects, bodily movement and space, and carries these questions into internet culture and immersive media. Recent works start from recording, sound collection and digital sound processing, combined with game engines, real-time visuals and multichannel immersive sound, to build works on the blurred edge between performance, installation and virtual scene.
 
-In 2020 he joined the XTRUX new media art team, where he is responsible for sound design and the development of game engines and interactive technologies. He has previously been involved in content production for Taiwanese artists Su Hui-Yu, Chen Yi and Li Yi-Fan, and collaborated with XTRUX for live audio/visual performances at Ars Electronica Linz and L.E.V Festival (Matadero Madrid, Spain).`,
+His works have been presented at Ars Electronica (Linz), L.E.V. Festival (Madrid, Gijón), C-LAB Sound Festival, Taipei Digital Art Festival and C-LAB Future Vision Lab, as multichannel sound installations, immersive video, live audiovisual performance and cross-disciplinary collaborations. A founding member of the new media collective XTRUX, he also works with new media and theatre artists as sound designer and interactive-technology developer.`,
 
-    zh: `1997 年出生於高雄，2019 年畢業於真理大學音樂應用學系，主修理論作曲，目前就讀於國立臺北藝術大學新媒體藝術研究所。
+    zh: `黃詠仁（Jin Ng，1997 年生於台灣高雄）是一位媒體與聲音藝術家，創作橫跨聲音藝術、沉浸式媒體與現場演出。大學主修作曲，師事陳茂萱教授與董昭民教授，在和聲、配器與當代音樂語言上打下扎實的基礎。目前就讀國立臺北藝術大學新媒體藝術學系碩士班。在這段期間，他的創作從作曲逐步轉向以聲音為核心的跨媒材實驗，涵蓋動態影像、裝置、互動科技與沉浸式呈現。
 
-創作脈絡從作曲家 Mauricio Kagel 的新音樂劇場與具象音樂的脈絡進行思考，嘗試將其延伸至網路文化與數位媒材在創作中發展。近年亦關注當代社會中聲音文化與聲音符號的關係，試圖在作品中反映資訊世代的東亞視角。
+他的創作源自具象音樂、音樂劇場與聲音藝術，探問聲音如何在日常物件、身體動作與空間之中生成敘事，並將這些問題延伸至網路文化與沉浸式媒體。近期作品從錄音、聲音採集與數位聲音處理出發，結合遊戲引擎、即時影像與多聲道沉浸式聲音，建構出遊走於演出、裝置與虛擬場景之間模糊邊界的作品。
 
-於 2020 年加入 XTRUX 新媒體藝術團隊，在團隊中擔任聲音設計與遊戲引擎、互動技術開發。曾參與蘇匯宇、陳乂、李亦凡等藝術家的內容製作，並與 XTRUX 於林茲電子藝術節（Ars Electronica）及西班牙 L.E.V Festival（Matadero Madrid）演出音像現場。`,
+他的作品曾於奧地利林茲電子藝術節（Ars Electronica）、西班牙 L.E.V. 影音藝術節（馬德里、希洪）、C-LAB 聲響藝術節、台北數位藝術節及 C-LAB 未來媒體藝術實驗室等地發表，形式包括多聲道聲音裝置、沉浸式影像、現場影音演出與跨領域合作。他是新媒體團隊 XTRUX 的創始成員，也與新媒體及劇場藝術家合作，擔任聲音設計與互動技術開發。`,
   } satisfies Localized,
 };
 
