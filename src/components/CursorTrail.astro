@@ -1,0 +1,236 @@
+---
+/**
+ * A chrome blob that drags along behind the pointer.
+ *
+ * The native cursor is left alone. Replacing it is the usual way to do
+ * this, but it costs more than it looks: the system cursor changes shape
+ * to say what a thing is — text, link, resize — and a drawn one has to
+ * reimplement all of that or lose it. This rides along instead.
+ *
+ * Nothing renders on a touch screen or under prefers-reduced-motion: the
+ * element is only built once a mouse actually moves.
+ */
+---
+
+<div class="cursor" aria-hidden="true" data-cursor>
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!--
+        Chrome is a gradient with hard bands, not a smooth one: the eye
+        reads an abrupt light-to-dark flip as a reflected horizon, and
+        that is what separates metal from plastic. The stops are placed
+        off-centre so the horizon sits above the middle, as it does on a
+        ball bearing lit from above.
+      -->
+      <linearGradient id="cursor-chrome" x1="0.15" y1="0" x2="0.6" y2="1">
+        <stop offset="0%" stop-color="#f7f9ff" />
+        <stop offset="20%" stop-color="#aab3c4" />
+        <stop offset="33%" stop-color="#3b414d" />
+        <stop offset="41%" stop-color="#11141a" />
+        <stop offset="47%" stop-color="#8d97a8" />
+        <stop offset="53%" stop-color="#ffffff" />
+        <stop offset="62%" stop-color="#e6eaf2" />
+        <stop offset="72%" stop-color="#555d6c" />
+        <stop offset="84%" stop-color="#1b1f26" />
+        <stop offset="94%" stop-color="#9fa8b8" />
+        <stop offset="100%" stop-color="#edf1f8" />
+      </linearGradient>
+
+      <!-- The blown highlight that sells a curved surface. -->
+      <radialGradient id="cursor-gloss" cx="0.33" cy="0.26" r="0.42">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+        <stop offset="55%" stop-color="#ffffff" stop-opacity="0.18" />
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+      </radialGradient>
+
+      <!-- The acid part: a turbulence field pushes the outline around,
+           and the frequency drifts so the blob never settles into one
+           shape. Small enough that the bands survive the warp. -->
+      <filter id="cursor-acid" x="-25%" y="-25%" width="150%" height="150%">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.016"
+          numOctaves="2"
+          seed="7"
+          result="noise"
+        >
+          <animate
+            attributeName="baseFrequency"
+            dur="11s"
+            values="0.012;0.026;0.012"
+            repeatCount="indefinite"
+          />
+        </feTurbulence>
+        <feDisplacementMap
+          in="SourceGraphic"
+          in2="noise"
+          scale="9"
+          xChannelSelector="R"
+          yChannelSelector="G"
+        />
+      </filter>
+    </defs>
+
+    <g filter="url(#cursor-acid)">
+      <circle cx="50" cy="50" r="33" fill="url(#cursor-chrome)" />
+      <!-- Rim: dark on the lit side, bright on the shadow side. That
+           inversion is what makes an edge look turned rather than cut. -->
+      <circle cx="50" cy="50" r="33" fill="none" stroke="#05070b" stroke-opacity="0.55" stroke-width="2" />
+      <circle cx="50" cy="51.5" r="32" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.2" />
+      <ellipse cx="50" cy="50" rx="33" ry="33" fill="url(#cursor-gloss)" />
+    </g>
+  </svg>
+</div>
+
+<style>
+  .cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 62px;
+    height: 62px;
+    /* Above everything, including the lightbox, and inert: it must never
+       swallow a click meant for the page underneath. */
+    z-index: 999;
+    pointer-events: none;
+    /* Hidden until a real mouse moves, so a touch device never sees it. */
+    opacity: 0;
+    transition: opacity 0.35s var(--ease);
+    will-change: transform;
+  }
+
+  .cursor[data-visible] {
+    opacity: 1;
+  }
+
+  /* Over a link it opens up and thins out, so it frames what is being
+     pointed at rather than covering it. */
+  .cursor[data-hot] {
+    opacity: 0.65;
+  }
+
+  .cursor svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor {
+      display: none;
+    }
+  }
+
+  /* Touch and pen: there is no pointer to trail. */
+  @media (hover: none), (pointer: coarse) {
+    .cursor {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const el = document.querySelector<HTMLElement>('[data-cursor]');
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const coarse = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+  if (el && !reduced && !coarse) {
+    // Where the pointer is, and where the blob has got to. The gap
+    // between the two is the drag.
+    let targetX = window.innerWidth / 2;
+    let targetY = window.innerHeight / 2;
+    let x = targetX;
+    let y = targetY;
+    let angle = 0;
+    let stretch = 1;
+    let scale = 1;
+    let targetScale = 1;
+    let running = false;
+
+    const HALF = 31; // half the element's box, to centre it on the pointer
+
+    // The turbulence is a SMIL animation, and it re-renders the filter
+    // every frame for as long as it runs — including while the pointer
+    // sits still. Park it with the loop.
+    const svg = el.querySelector('svg');
+
+    function frame() {
+      const dx = targetX - x;
+      const dy = targetY - y;
+
+      // Lerp, not a step: the fraction left behind each frame is what
+      // makes it lag, and it settles exactly on the pointer at rest.
+      x += dx * 0.16;
+      y += dy * 0.16;
+      scale += (targetScale - scale) * 0.12;
+
+      const speed = Math.hypot(dx, dy);
+      if (speed > 1) {
+        // Point the long axis along the direction of travel and squash
+        // the other one. Liquid keeps its volume; a blob that only grew
+        // would read as a balloon.
+        angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+        stretch = Math.min(1 + speed / 110, 1.85);
+      } else {
+        stretch += (1 - stretch) * 0.1;
+      }
+
+      const squash = 1 / Math.sqrt(stretch);
+
+      // Rotate into the direction of travel, stretch, rotate back: the
+      // blob deforms along its path without the artwork itself spinning.
+      el!.style.transform =
+        `translate3d(${x - HALF}px, ${y - HALF}px, 0) ` +
+        `rotate(${angle}deg) scale(${stretch * scale}, ${squash * scale}) ` +
+        `rotate(${-angle}deg)`;
+
+      // Stop the loop once everything has settled, rather than burning a
+      // frame a tick while the page sits still.
+      if (speed > 0.1 || Math.abs(stretch - 1) > 0.005 || Math.abs(targetScale - scale) > 0.005) {
+        requestAnimationFrame(frame);
+      } else {
+        running = false;
+        svg?.pauseAnimations();
+      }
+    }
+
+    function start() {
+      if (!running) {
+        running = true;
+        svg?.unpauseAnimations();
+        requestAnimationFrame(frame);
+      }
+    }
+
+    window.addEventListener(
+      'pointermove',
+      (event) => {
+        // A move from a finger or a pen should not wake it.
+        if (event.pointerType !== 'mouse') return;
+        targetX = event.clientX;
+        targetY = event.clientY;
+        el.dataset.visible = '';
+        start();
+      },
+      { passive: true },
+    );
+
+    // Opening up over anything clickable. One listener on the document
+    // rather than one per link, so markup added later is covered too.
+    document.addEventListener('pointerover', (event) => {
+      const hot = (event.target as Element)?.closest?.(
+        'a, button, [role="button"], input, summary',
+      );
+      targetScale = hot ? 1.5 : 1;
+      if (hot) el.dataset.hot = '';
+      else delete el.dataset.hot;
+      start();
+    });
+
+    document.addEventListener('pointerleave', () => {
+      delete el.dataset.visible;
+    });
+  }
+</script>
