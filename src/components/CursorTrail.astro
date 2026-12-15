@@ -42,6 +42,21 @@
         <path d="M62 88 L70 94 L58 95 Z" fill="#000"/>
         <path d="M31 24 L37 27 L30 29 Z" fill="#000"/>
         <path d="M70 56 L76 62 L66 60 Z" fill="#000"/>
+        <path d="M14 20 L20 26 L11 27 Z" fill="#000"/>
+        <path d="M44 20 L50 24 L42 25 Z" fill="#000"/>
+        <path d="M26 38 L32 43 L24 44 Z" fill="#000"/>
+        <path d="M78 80 L84 86 L73 83 Z" fill="#000"/>
+        <path d="M66 70 L72 77 L62 74 Z" fill="#000"/>
+        <path d="M58 46 L64 51 L55 50 Z" fill="#000"/>
+        <path d="M8 12 L13 17 L6 16 Z" fill="#000"/>
+        <path d="M35 51 L40 57 L32 55 Z" fill="#000"/>
+        <path d="M48 64 L53 70 L45 68 Z" fill="#000"/>
+        <path d="M72 95 L78 99 L68 98 Z" fill="#000"/>
+        <!-- Specks, away from any edge: material lost out of the face,
+             not just bitten off the outline. -->
+        <path d="M37 42 L40 45 L36 46 Z" fill="#000"/>
+        <path d="M63 60 L66 64 L61 63 Z" fill="#000"/>
+        <path d="M76 86 L79 89 L74 89 Z" fill="#000"/>
       </mask>
 
       <!--
@@ -103,6 +118,19 @@
     opacity: 1;
   }
 
+  /* --bloom is written by the loop: 0 at rest, up to 1 in motion. The
+     halo is a drop-shadow rather than a blur behind the element, so it
+     follows the chipped outline instead of a rectangle, and the small
+     lift in brightness is what makes it read as the metal catching
+     light rather than as a glow stuck behind it. */
+  .cursor {
+    --bloom: 0;
+    filter:
+      drop-shadow(0 0 calc(var(--bloom) * 7px) rgba(198, 214, 255, 0.55))
+      drop-shadow(0 0 calc(var(--bloom) * 2px) rgba(255, 255, 255, 0.4))
+      brightness(calc(1 + var(--bloom) * 0.3));
+  }
+
   /* Over a link it opens up and thins out, so it frames what is being
      pointed at rather than covering it. */
   .cursor[data-hot] {
@@ -151,6 +179,9 @@
     let stretch = 1;
     let scale = 1;
     let targetScale = 1;
+    let bloom = 0;
+    let tick = 0;
+    const art = el.querySelector<SVGElement>('svg');
     let running = false;
 
     // The arrow's tip, as a fraction of the box, matching the first
@@ -185,6 +216,19 @@
 
       const squash = 1 / Math.sqrt(stretch);
 
+      // Bloom rises with movement and falls back when the pointer
+      // stops, so the arrow lights up as it is thrown across the page.
+      const wanted = speed > 1.5 ? Math.min(speed / 26, 1) : 0;
+      bloom += (wanted - bloom) * (wanted > bloom ? 0.3 : 0.08);
+      el!.style.setProperty('--bloom', bloom.toFixed(3));
+
+      // Flicker: a few frames apart, not every frame — at 60fps a new
+      // value each frame averages out into a steady dimming instead of
+      // reading as a flicker.
+      if (++tick % 3 === 0) {
+        art!.style.opacity = bloom > 0.05 ? (1 - Math.random() * 0.22 * bloom).toFixed(3) : '1';
+      }
+
       // Rotate into the direction of travel, stretch, rotate back: the
       // blob deforms along its path without the artwork itself spinning.
       el!.style.transform =
@@ -194,7 +238,12 @@
 
       // Stop the loop once everything has settled, rather than burning a
       // frame a tick while the page sits still.
-      if (speed > 0.1 || Math.abs(stretch - 1) > 0.005 || Math.abs(targetScale - scale) > 0.005) {
+      if (
+        speed > 0.1 ||
+        Math.abs(stretch - 1) > 0.005 ||
+        Math.abs(targetScale - scale) > 0.005 ||
+        bloom > 0.01
+      ) {
         requestAnimationFrame(frame);
       } else {
         running = false;
