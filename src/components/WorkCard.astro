@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { localePath, t, type Lang } from '../lib/i18n';
 import { IMAGE_QUALITY, widthsUpTo } from '../lib/images';
+import Monogram from './Monogram.astro';
 
 interface Props {
   work: CollectionEntry<'works'>;
@@ -32,7 +33,9 @@ const href = localePath(`/works/${work.id}`, lang);
     </div>
 
     <div class="card__body">
-      <h3 class="card__title">{t(title, lang)}</h3>
+      <h3 class="card__title">
+        <Monogram class="card__mark" />{t(title, lang)}
+      </h3>
       <p class="card__meta">
         <span>{t(category, lang)}</span>
         <span class="card__year">{year}</span>
@@ -96,6 +99,45 @@ const href = localePath(`/works/${work.id}`, lang);
 
   .card__link:hover .card__title {
     color: var(--accent);
+  }
+
+  /* :global, because the class lands on a child component root, which
+     Astro does not stamp with this file own scope. The selectors are
+     still anchored to the card, so the reach is one card.
+
+     Sized in em so it tracks the title, and set on the cap height rather
+     than the baseline so it reads as a bullet beside the words. The box
+     is square, so rotating it moves nothing around it. */
+  .card__title :global(.card__mark) {
+    display: inline-block;
+    width: 0.78em;
+    height: 0.78em;
+    margin-right: 0.45em;
+    vertical-align: -0.06em;
+    color: var(--fg-faint);
+    transition:
+      transform 0.8s var(--ease),
+      color 0.25s var(--ease);
+  }
+
+  /* Half a turn, not a full one: a transition interpolates matrices,
+     and rotate(360deg) resolves to the same matrix as 0, so nothing
+     would move. 180deg also unwinds on the way out instead of snapping
+     back, which an animation would not do. */
+  .card__link:hover :global(.card__mark),
+  .card__link:focus-visible :global(.card__mark) {
+    transform: rotate(180deg);
+    color: var(--accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card__title :global(.card__mark) {
+      transition: color 0.25s var(--ease);
+    }
+    .card__link:hover :global(.card__mark),
+    .card__link:focus-visible :global(.card__mark) {
+      transform: none;
+    }
   }
 
   .card__meta {
