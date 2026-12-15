@@ -107,26 +107,25 @@ const href = localePath(`/works/${work.id}`, lang);
 
      Sized in em so it tracks the title, and set on the cap height rather
      than the baseline so it reads as a bullet beside the words. The box
-     is square, so rotating it moves nothing around it. */
+     is square, so flipping it moves nothing around it. */
   .card__title :global(.card__mark) {
     display: inline-block;
-    width: 0.78em;
-    height: 0.78em;
-    margin-right: 0.45em;
-    vertical-align: -0.06em;
+    width: 1.15em;
+    height: 1.15em;
+    margin-right: 0.4em;
+    vertical-align: -0.16em;
     color: var(--fg-faint);
     transition:
       transform 0.8s var(--ease),
       color 0.25s var(--ease);
   }
 
-  /* Half a turn, not a full one: a transition interpolates matrices,
-     and rotate(360deg) resolves to the same matrix as 0, so nothing
-     would move. 180deg also unwinds on the way out instead of snapping
-     back, which an animation would not do. */
+  /* A horizontal flip. It passes through zero width on the way, so the
+     mark reads as turning on its vertical axis rather than sliding, and
+     it unwinds on the way out rather than snapping back. */
   .card__link:hover :global(.card__mark),
   .card__link:focus-visible :global(.card__mark) {
-    transform: rotate(180deg);
+    transform: scaleX(-1);
     color: var(--accent);
   }
 
