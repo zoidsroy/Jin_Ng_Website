@@ -101,8 +101,8 @@
     position: fixed;
     top: 0;
     left: 0;
-    width: 26px;
-    height: 26px;
+    width: 19px;
+    height: 19px;
     /* Above everything, including the lightbox, and inert: it must never
        swallow a click meant for the page underneath. */
     z-index: 999;
@@ -187,8 +187,8 @@
     // The arrow's tip, as a fraction of the box, matching the first
     // point of the outline. The pointer sits on the tip, not on the
     // middle of the artwork, so a click lands where the arrow points.
-    const TIP_X = 26 * 0.08;
-    const TIP_Y = 26 * 0.1; // half the element's box, to centre it on the pointer
+    const TIP_X = 19 * 0.08;
+    const TIP_Y = 19 * 0.1; // half the element's box, to centre it on the pointer
 
     function frame() {
       const dx = targetX - x;
