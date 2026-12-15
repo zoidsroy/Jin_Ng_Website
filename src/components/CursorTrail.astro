@@ -88,14 +88,19 @@
 
   /* --bloom is written by the loop: 0 at rest, up to 1 in motion. The
      halo is a drop-shadow rather than a blur behind the element, so it
-     follows the chipped outline instead of a rectangle, and the small
-     lift in brightness is what makes it read as the metal catching
-     light rather than as a glow stuck behind it. */
+     follows the outline instead of a rectangle, and the small lift in
+     brightness is what makes it read as the metal catching light
+     rather than as a glow stuck behind it.
+
+     The red is the page accent. Two passes: the wide one carries the
+     colour, the tight one sits a long way up the same hue towards
+     white, because a glow that is one flat red reads as a sticker
+     while a hot core reads as something emitting. */
   .cursor {
     --bloom: 0;
     filter:
-      drop-shadow(0 0 calc(var(--bloom) * 7px) rgba(198, 214, 255, 0.55))
-      drop-shadow(0 0 calc(var(--bloom) * 2px) rgba(255, 255, 255, 0.4))
+      drop-shadow(0 0 calc(var(--bloom) * 9px) rgba(208, 53, 35, 0.75))
+      drop-shadow(0 0 calc(var(--bloom) * 3px) rgba(255, 120, 96, 0.6))
       brightness(calc(1 + var(--bloom) * 0.3));
   }
 
