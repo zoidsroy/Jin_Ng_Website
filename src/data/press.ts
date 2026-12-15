@@ -27,6 +27,27 @@ export type PressEntry = {
 
 export const press: PressEntry[] = [
   {
+    // A video report, not an article. The list makes no distinction: the
+    // row still carries an outlet, a headline and a link, and the duration
+    // sits in the note so a reader knows what they are clicking into.
+    date: '2026-09-22',
+    outlet: { en: 'Art Emperor', zh: '非池中藝術網' },
+    title: {
+      en: 'C-LAB Taiwan Contemporary Culture Lab | 2026 Wandering Festival',
+      zh: 'C-LAB 臺灣當代文化實驗場｜2026 聲徜音樂節：WANDERING',
+    },
+    url: 'https://www.youtube.com/watch?v=8ZDCbiH9j0c',
+    byline: {
+      en: 'Produced by Art Emperor for the Taiwan Living Arts Foundation · Edited by Chen Shu-Chien · Camera and cut by Chiang Yin-Feng',
+      zh: '財團法人臺灣生活美學基金會出品，非池中藝術網製作｜編輯：陳姝蒨｜攝影剪輯：江吟楓',
+    },
+    note: {
+      en: 'A 6½-minute film on the festival at C-LAB, 16–27 September, across its theatre, dome and stereo-field spaces — the edition whose programme included NONTECH’s 《Ignorance Online》, the live audiovisual cinema Jin composed the music for.',
+      zh: '六分半鐘的影片報導，記錄 9 月 16 至 27 日於空總國家文化基地舉行的音樂節，橫跨空總劇場、穹頂劇場與立體聲場三個空間 —— 本屆節目包含 NONTECH《無明 Ignorance Online》，即黃詠仁擔任音樂創作的音像現場電影。',
+    },
+  },
+
+  {
     date: '2026-04-28',
     outlet: {
       en: '500times, United Daily News',
