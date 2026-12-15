@@ -1,6 +1,6 @@
 ---
 /**
- * A beveled arrow, chipped and grained, dragging behind the pointer.
+ * A hollow arrow, dragging behind the pointer and flaring as it goes.
  *
  * The native cursor is left alone. Replacing it is the usual way to do
  * this, but it costs more than it looks: the system cursor changes shape
@@ -15,74 +15,42 @@
 <div class="cursor" aria-hidden="true" data-cursor>
   <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="cur-face" x1="0.1" y1="0" x2="0.8" y2="1">
-        <stop offset="0%" stop-color="#9ea1ad"/><stop offset="13%" stop-color="#3a3c45"/>
-        <stop offset="34%" stop-color="#121318"/><stop offset="52%" stop-color="#6e717e"/>
-        <stop offset="60%" stop-color="#1d1f25"/><stop offset="86%" stop-color="#4b4e59"/>
-        <stop offset="100%" stop-color="#15161b"/>
-      </linearGradient>
-      <linearGradient id="cur-bevel" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#b9bcc8"/>
-        <stop offset="100%" stop-color="#5a5d68"/>
-      </linearGradient>
-
       <!--
-        The breakage is geometry, not a filter. A displacement map at
-        cursor size moves the edge by a pixel or so and simply reads as
-        fuzz; these are holes cut out of the shape, so a chip is the
-        same chip at 26px as at 300px.
+        The line is lit rather than flat: bright where the bevel used to
+        catch the light, falling away down the tail, so the outline
+        still reads as one object turning in space.
       -->
-      <mask id="cur-chips">
-        <rect x="-20" y="-20" width="140" height="140" fill="#fff"/>
-        <path d="M52 17 L60 22 L49 23 Z" fill="#000"/>
-        <path d="M41 31 L47 36 L38 37 Z" fill="#000"/>
-        <path d="M86 70 L92 78 L80 74 Z" fill="#000"/>
-        <path d="M84 90 L90 96 L76 95 Z" fill="#000"/>
-        <path d="M22 50 L28 57 L18 58 Z" fill="#000"/>
-        <path d="M62 88 L70 94 L58 95 Z" fill="#000"/>
-        <path d="M31 24 L37 27 L30 29 Z" fill="#000"/>
-        <path d="M70 56 L76 62 L66 60 Z" fill="#000"/>
-        <path d="M14 20 L20 26 L11 27 Z" fill="#000"/>
-        <path d="M44 20 L50 24 L42 25 Z" fill="#000"/>
-        <path d="M26 38 L32 43 L24 44 Z" fill="#000"/>
-        <path d="M78 80 L84 86 L73 83 Z" fill="#000"/>
-        <path d="M66 70 L72 77 L62 74 Z" fill="#000"/>
-        <path d="M58 46 L64 51 L55 50 Z" fill="#000"/>
-        <path d="M8 12 L13 17 L6 16 Z" fill="#000"/>
-        <path d="M35 51 L40 57 L32 55 Z" fill="#000"/>
-        <path d="M48 64 L53 70 L45 68 Z" fill="#000"/>
-        <path d="M72 95 L78 99 L68 98 Z" fill="#000"/>
-        <!-- Specks, away from any edge: material lost out of the face,
-             not just bitten off the outline. -->
-        <path d="M37 42 L40 45 L36 46 Z" fill="#000"/>
-        <path d="M63 60 L66 64 L61 63 Z" fill="#000"/>
-        <path d="M76 86 L79 89 L74 89 Z" fill="#000"/>
-      </mask>
-
-      <!--
-        What is left for the filter: a shallow, coarse field that facets
-        the cut edges, and a fine grain. Both kept light — the point of
-        this pass is a hard edge, and anything stronger softens it back
-        into a smudge.
-      -->
-      <filter id="cur-broken" x="-35%" y="-35%" width="175%" height="175%">
-        <feTurbulence type="turbulence" baseFrequency="0.045" numOctaves="2" seed="19" result="shatter"/>
-        <feDisplacementMap in="SourceGraphic" in2="shatter" scale="2"
-          xChannelSelector="R" yChannelSelector="B" result="chipped"/>
-        <feTurbulence type="fractalNoise" baseFrequency="2.6" numOctaves="4" seed="5" result="grain"/>
-        <feColorMatrix in="grain" type="matrix"
-          values="0 0 0 0 0.6  0 0 0 0 0.6  0 0 0 0 0.65  0 0 0 0.75 -0.12" result="speck"/>
-        <feComposite in="speck" in2="chipped" operator="in" result="speckClipped"/>
-        <feBlend in="chipped" in2="speckClipped" mode="hard-light"/>
-        <feDropShadow dx="1" dy="1.4" stdDeviation="0.7" flood-color="#000" flood-opacity="0.8"/>
-      </filter>
+      <linearGradient id="cur-edge" x1="0.05" y1="0" x2="0.8" y2="1">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="30%" stop-color="#dfe3ec" />
+        <stop offset="62%" stop-color="#9aa0ad" />
+        <stop offset="100%" stop-color="#6c7280" />
+      </linearGradient>
     </defs>
-    <g filter="url(#cur-broken)" mask="url(#cur-chips)">
-      <path d="M4 4 Q36 8 58 20 Q48 27 41 32 C68 50 82 70 87 93 L57 95 C54 73 45 56 30 41 Q26 50 20 58 Q10 34 4 4 Z"
-            fill="url(#cur-face)"/>
-      <path d="M4 4 Q36 8 58 20 L52 26 Q32 15 12 11 Z" fill="url(#cur-bevel)"/>
-      <path d="M4 4 Q10 34 20 58 L25 51 Q15 29 11 10 Z" fill="url(#cur-bevel)" opacity="0.75"/>
-      <path d="M41 32 C68 50 82 70 87 93 L80 93 C74 71 62 52 37 36 Z" fill="url(#cur-bevel)" opacity="0.55"/>
+
+    <!--
+      One outline, drawn twice. The dark pass is wider and sits
+      underneath: on a pale photograph a thin light line disappears
+      entirely, and a halo is cheaper than making the line thick enough
+      to survive on its own.
+    -->
+    <g
+      fill="none"
+      stroke-linejoin="miter"
+      stroke-linecap="butt"
+      stroke-miterlimit="6"
+    >
+      <path
+        d="M4 4 Q36 8 58 20 Q48 27 41 32 C68 50 82 70 87 93 L57 95 C54 73 45 56 30 41 Q26 50 20 58 Q10 34 4 4 Z"
+        stroke="#05060a"
+        stroke-opacity="0.75"
+        stroke-width="12"
+      />
+      <path
+        d="M4 4 Q36 8 58 20 Q48 27 41 32 C68 50 82 70 87 93 L57 95 C54 73 45 56 30 41 Q26 50 20 58 Q10 34 4 4 Z"
+        stroke="url(#cur-edge)"
+        stroke-width="6"
+      />
     </g>
   </svg>
 </div>
