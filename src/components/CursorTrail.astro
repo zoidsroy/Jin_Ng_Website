@@ -1,6 +1,6 @@
 ---
 /**
- * The site mark in grained chrome, dragging along behind the pointer.
+ * A beveled arrow, shattered and grained, dragging behind the pointer.
  *
  * The native cursor is left alone. Replacing it is the usual way to do
  * this, but it costs more than it looks: the system cursor changes shape
@@ -13,53 +13,57 @@
 ---
 
 <div class="cursor" aria-hidden="true" data-cursor>
-  <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <!--
-        Chrome is a gradient with hard bands, not a smooth one: the eye
-        reads an abrupt light-to-dark flip as a reflected horizon, and
-        that is what separates metal from plastic. The axis is tilted so
-        the horizon crosses the mark diagonally rather than cutting it
-        in half.
-      -->
-      <linearGradient id="cursor-chrome" x1="0.1" y1="0" x2="0.7" y2="1">
-        <stop offset="0%" stop-color="#ffffff" />
-        <stop offset="18%" stop-color="#b9c2d2" />
-        <stop offset="31%" stop-color="#434a58" />
-        <stop offset="39%" stop-color="#171b22" />
-        <stop offset="45%" stop-color="#9aa4b4" />
-        <stop offset="51%" stop-color="#ffffff" />
-        <stop offset="61%" stop-color="#dfe5ee" />
-        <stop offset="71%" stop-color="#5a6374" />
-        <stop offset="82%" stop-color="#20242c" />
-        <stop offset="92%" stop-color="#aab3c3" />
-        <stop offset="100%" stop-color="#f4f7fc" />
+      <linearGradient id="cur-face" x1="0.1" y1="0" x2="0.8" y2="1">
+        <stop offset="0%" stop-color="#9ea1ad"/>
+        <stop offset="13%" stop-color="#3a3c45"/>
+        <stop offset="34%" stop-color="#121318"/>
+        <stop offset="52%" stop-color="#6e717e"/>
+        <stop offset="60%" stop-color="#1d1f25"/>
+        <stop offset="86%" stop-color="#4b4e59"/>
+        <stop offset="100%" stop-color="#15161b"/>
       </linearGradient>
-
-      <filter id="cursor-grain" x="-10%" y="-10%" width="120%" height="120%">
-        <!-- Grain: a second, much finer field, flattened to grey and laid
-             over the metal. Overlay rather than plain alpha, so it eats
-             into the dark bands and burns out the light ones instead of
-             fogging the whole thing evenly. -->
-        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="3" result="grain" />
-        <feColorMatrix
-          in="grain"
-          type="matrix"
-          values="0 0 0 0 0.5
-                  0 0 0 0 0.5
-                  0 0 0 0 0.5
-                  0 0 0 0.55 0"
-          result="greyGrain"
-        />
-        <feComposite in="greyGrain" in2="SourceGraphic" operator="in" result="grainClipped" />
-        <feBlend in="SourceGraphic" in2="grainClipped" mode="overlay" />
+      <linearGradient id="cur-bevel" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="45%" stop-color="#b9bcc8"/>
+        <stop offset="100%" stop-color="#5a5d68"/>
+      </linearGradient>
+      <!--
+        Shattered, not liquid: `turbulence` rather than `fractalNoise`
+        gives a cellular field with hard veins, so displacing by it chews
+        the outline into facets instead of melting it. Static — nothing
+        animates, so the shape stays the shape a reader aims with.
+      -->
+      <filter id="cur-broken" x="-25%" y="-25%" width="155%" height="155%">
+        <feTurbulence type="turbulence" baseFrequency="0.09" numOctaves="4" seed="19" result="shatter"/>
+        <feDisplacementMap in="SourceGraphic" in2="shatter" scale="2.4"
+          xChannelSelector="R" yChannelSelector="B" result="chipped"/>
+        <!-- Grain, far finer and far harder than a film grain: the alpha
+             is pushed past 1 and then biased down, which clips the field
+             into specks instead of a fog. -->
+        <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="4" seed="5" result="grain"/>
+        <feColorMatrix in="grain" type="matrix"
+          values="0 0 0 0 0.6  0 0 0 0 0.6  0 0 0 0 0.65  0 0 0 0.9 -0.1" result="speck"/>
+        <feComposite in="speck" in2="chipped" operator="in" result="speckClipped"/>
+        <feBlend in="chipped" in2="speckClipped" mode="hard-light" result="grained"/>
+        <!-- A hair of dark spread, so the arrow keeps its edge over a
+             bright photograph as well as over the page. -->
+        <feDropShadow dx="1.5" dy="2" stdDeviation="1.4" flood-color="#000" flood-opacity="0.8"/>
       </filter>
     </defs>
-
-    <g fill="url(#cursor-chrome)" filter="url(#cursor-grain)">
-      <path d="M241.931 249.999 C241.933 207.533 306.168 177.386 373.084 190.763 C415.401 199.222 443.973 223.122 443.973 250.001 C443.973 280.417 408.502 304.514 363.784 310.825 L340.498 296.799 C346.407 296.549 352.387 295.857 358.33 294.678 C387.912 288.813 408.125 272.222 408.125 253.405 C408.125 223.605 359.245 202.874 312.552 212.133 C284.768 217.641 260.339 232.669 258.069 250.059 L258.067 250.059 C258.066 292.525 193.832 322.614 126.916 309.237 C84.599 300.778 56.027 276.878 56.027 249.999 C56.027 219.583 91.498 195.486 136.216 189.175 L159.502 203.201 C153.593 203.451 147.613 204.143 141.67 205.322 C112.088 211.187 91.875 227.778 91.875 246.595 C91.875 276.395 140.755 297.126 187.448 287.867 C215.232 282.359 239.659 267.389 241.93 249.999 Z" />
-      <polygon points="241.931,250.057 250,43.814 258.069,250.057 250,456.186" />
-      <circle cx="168.62" cy="250" r="12.315" />
+    <g filter="url(#cur-broken)">
+      <!-- Head and body in one outline: tip at the top left, two barbs,
+           then a tapering sweep down to the tail. -->
+      <path d="M8 10 L56 20 L40 33 C68 50 82 70 87 93 L57 95 C54 73 45 56 30 41 L24 56 Z"
+            fill="url(#cur-face)"/>
+      <path d="M40 33 C68 50 82 70 87 93 L80 93 C74 71 62 52 36 37 Z"
+            fill="url(#cur-bevel)" opacity="0.55"/>
+      <!-- The lit flanks of the bevel, along the two top-left edges. -->
+      <path d="M8 10 L56 20 L51 26 L15 16 Z" fill="url(#cur-bevel)"/>
+      <path d="M8 10 L24 56 L28 50 L13 14 Z" fill="url(#cur-bevel)" opacity="0.75"/>
+      <!-- Four-point sparkle, on the brightest corner. -->
+      <path d="M19 15 L21 22 L28 24 L21 26 L19 33 L17 26 L10 24 L17 22 Z" fill="#fff"/>
     </g>
   </svg>
 </div>
@@ -78,11 +82,12 @@
     position: fixed;
     top: 0;
     left: 0;
-    width: 34px;
-    height: 34px;
+    width: 46px;
+    height: 46px;
     /* Above everything, including the lightbox, and inert: it must never
        swallow a click meant for the page underneath. */
     z-index: 999;
+    transform-origin: 8% 10%;
     pointer-events: none;
     /* Hidden until a real mouse moves, so a touch device never sees it. */
     opacity: 0;
@@ -144,7 +149,11 @@
     let targetScale = 1;
     let running = false;
 
-    const HALF = 17; // half the element's box, to centre it on the pointer
+    // The arrow's tip, as a fraction of the box, matching the first
+    // point of the outline. The pointer sits on the tip, not on the
+    // middle of the artwork, so a click lands where the arrow points.
+    const TIP_X = 46 * 0.08;
+    const TIP_Y = 46 * 0.1; // half the element's box, to centre it on the pointer
 
     function frame() {
       const dx = targetX - x;
@@ -175,7 +184,7 @@
       // Rotate into the direction of travel, stretch, rotate back: the
       // blob deforms along its path without the artwork itself spinning.
       el!.style.transform =
-        `translate3d(${x - HALF}px, ${y - HALF}px, 0) ` +
+        `translate3d(${x - TIP_X}px, ${y - TIP_Y}px, 0) ` +
         `rotate(${angle}deg) scale(${stretch * scale}, ${squash * scale}) ` +
         `rotate(${-angle}deg)`;
 
