@@ -1,0 +1,107 @@
+---
+/**
+ * A short burst of noise when the pointer crosses something clickable.
+ *
+ * No markup — this is a script with nothing to render. It lives as a
+ * component so the mount point in the layout says plainly that the page
+ * makes sound.
+ */
+---
+
+<script>
+  const coarse = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+  if (!coarse) {
+    type Audio = { ctx: AudioContext; noise: AudioBuffer };
+    let audio: Audio | null = null;
+    let last = 0;
+    let lastTarget: Element | null = null;
+
+    /**
+     * A browser will not let a page make sound before the reader has
+     * interacted with it, so there is nothing to build until they do.
+     * Built once, on the first gesture, and the hover sound stays
+     * silent until then — which is also the politer order: nobody
+     * arrives to a page that is already making noise at them.
+     */
+    function ensure(): Audio | null {
+      if (audio) return audio;
+      const Ctor = window.AudioContext ?? (window as any).webkitAudioContext;
+      if (!Ctor) return null;
+      const ctx: AudioContext = new Ctor();
+
+      // One buffer of white noise, generated once and replayed. Building
+      // it per hover would allocate a few thousand floats on a pointer
+      // move, which is the one place that cost is noticeable.
+      const length = Math.floor(ctx.sampleRate * 0.08);
+      const noise = ctx.createBuffer(1, length, ctx.sampleRate);
+      const data = noise.getChannelData(0);
+      for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
+
+      audio = { ctx, noise };
+      return audio;
+    }
+
+    function blip() {
+      const a = ensure();
+      if (!a) return;
+      const { ctx, noise } = a;
+      if (ctx.state === 'suspended') void ctx.resume();
+
+      const src = ctx.createBufferSource();
+      src.buffer = noise;
+
+      // White noise unfiltered is a hiss with no character and no place
+      // to sit under speech or music. A narrow band up top turns it into
+      // a tick — the same trick a hi-hat is.
+      const band = ctx.createBiquadFilter();
+      band.type = 'bandpass';
+      band.frequency.value = 3200;
+      band.Q.value = 0.9;
+
+      const gain = ctx.createGain();
+      const now = ctx.currentTime;
+      // An instant attack would click; 4ms is short enough to still read
+      // as instant. The tail is exponential because a linear fade on
+      // sound is heard as a sudden stop.
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.004);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+
+      src.connect(band).connect(gain).connect(ctx.destination);
+      src.start(now);
+      src.stop(now + 0.07);
+    }
+
+    document.addEventListener('pointerover', (event) => {
+      if (event.pointerType !== 'mouse') return;
+
+      const hot = (event.target as Element)?.closest?.(
+        'a, button, [role="button"], summary, input',
+      );
+      if (!hot) return;
+
+      // pointerover fires again for every child the pointer crosses
+      // inside the same link, which would machine-gun the sound. Two
+      // guards: the element has to be a different one, and enough time
+      // has to have passed to cover a fast sweep along a row of links.
+      const now = performance.now();
+      if (hot === lastTarget || now - last < 70) return;
+      lastTarget = hot;
+      last = now;
+
+      blip();
+    });
+
+    document.addEventListener('pointerout', (event) => {
+      if (!(event.relatedTarget as Element)?.closest?.('a, button, [role="button"], summary, input')) {
+        lastTarget = null;
+      }
+    });
+
+    // Build the context on the first real gesture, so the first hover
+    // after it is already audible rather than being the one that pays
+    // for the setup.
+    window.addEventListener('pointerdown', () => ensure(), { once: true });
+  }
+</script>
