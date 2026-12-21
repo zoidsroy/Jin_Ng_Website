@@ -1,5 +1,6 @@
 ﻿---
 import LangSwitch from './LangSwitch.astro';
+import SoundToggle from './SoundToggle.astro';
 import { profile } from '../data/site';
 import { useTranslations } from '../data/ui';
 import { localePath, t, type Lang } from '../lib/i18n';
@@ -43,6 +44,7 @@ const links = [
         }
       </ul>
       <LangSwitch lang={lang} href={langHref} />
+      <SoundToggle lang={lang} />
     </nav>
 
     <button
@@ -69,6 +71,7 @@ const links = [
       }
     </ul>
     <LangSwitch lang={lang} href={langHref} />
+      <SoundToggle lang={lang} />
   </div>
 </header>
 

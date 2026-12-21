@@ -73,8 +73,17 @@
       src.stop(now + 0.07);
     }
 
+    // Off unless the reader has asked for it. Read per event rather
+    // than cached, so the toggle takes effect on the very next hover.
+    const enabled = () => document.documentElement.dataset.uiSound === 'on';
+
+    // The toggle asks for one tick when it is switched on. It is also
+    // the click that unlocks the audio context, so this doubles as the
+    // moment the whole thing warms up.
+    window.addEventListener('ui-sound:demo', () => blip());
+
     document.addEventListener('pointerover', (event) => {
-      if (event.pointerType !== 'mouse') return;
+      if (event.pointerType !== 'mouse' || !enabled()) return;
 
       const hot = (event.target as Element)?.closest?.(
         'a, button, [role="button"], summary, input',

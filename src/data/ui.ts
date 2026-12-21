@@ -79,6 +79,7 @@ const strings = {
   'a11y.skip': { en: 'Skip to content', zh: '跳到主要內容' },
   'lang.switch': { en: '中文', zh: 'EN' },
   'lang.switchLabel': { en: 'Switch to Chinese', zh: 'Switch to English' },
+  'sound.label': { en: 'Interface sound', zh: '介面音效' },
 
   '404.title': { en: 'Page not found', zh: '找不到頁面' },
   '404.body': {

@@ -1,0 +1,129 @@
+---
+import { useTranslations } from '../data/ui';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ui = useTranslations(lang);
+---
+
+<!--
+  Off is the default, and the markup says so rather than waiting for the
+  script: a toggle that renders as "on" and then flips a frame later is
+  a toggle nobody trusts.
+-->
+<button
+  class="sound-toggle"
+  type="button"
+  data-sound-toggle
+  aria-pressed="false"
+  aria-label={ui('sound.label')}
+  title={ui('sound.label')}
+>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <!-- The cone, in both states. -->
+    <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" />
+    <!-- Waves, shown when sound is on. -->
+    <g class="sound-toggle__waves" fill="none" stroke-linecap="round">
+      <path d="M15.4 9.2a4 4 0 0 1 0 5.6" />
+      <path d="M18 6.9a7.4 7.4 0 0 1 0 10.2" />
+    </g>
+    <!-- Slash, shown when it is off. -->
+    <path class="sound-toggle__slash" d="M15.5 9 L21 15 M21 9 L15.5 15" fill="none" stroke-linecap="round" />
+  </svg>
+</button>
+
+<style>
+  .sound-toggle {
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    padding: 0;
+    background: none;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: var(--fg-dim);
+    transition:
+      color 0.25s var(--ease),
+      border-color 0.25s var(--ease),
+      background 0.25s var(--ease);
+  }
+
+  .sound-toggle:hover {
+    color: var(--fg);
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  .sound-toggle svg {
+    width: 0.95rem;
+    height: 0.95rem;
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linejoin: round;
+  }
+
+  /* The sound is a hover sound, and a touch screen has no hover: there
+     it would be a switch for nothing. The mobile sheet also opens on a
+     narrow desktop window, which does have a pointer, so this keys off
+     the pointer rather than off the breakpoint. */
+  @media (hover: none), (pointer: coarse) {
+    .sound-toggle {
+      display: none;
+    }
+  }
+
+  /* The state lives in one attribute, and both icons key off it, so the
+     two halves can never disagree about which one is showing. */
+  .sound-toggle[aria-pressed='false'] .sound-toggle__waves,
+  .sound-toggle[aria-pressed='true'] .sound-toggle__slash {
+    display: none;
+  }
+</style>
+
+<script>
+  /**
+   * Sound is off until asked for, and the choice is remembered. The flag
+   * is an attribute on <html> rather than a variable, so the sound
+   * component can read it without the two scripts having to find each
+   * other, and so a second toggle — the one in the mobile sheet — stays
+   * in step for free.
+   */
+  const KEY = 'jin-ng:ui-sound';
+
+  function apply(on: boolean) {
+    document.documentElement.dataset.uiSound = on ? 'on' : 'off';
+    for (const b of document.querySelectorAll<HTMLButtonElement>('[data-sound-toggle]')) {
+      b.setAttribute('aria-pressed', String(on));
+    }
+  }
+
+  let stored: string | null = null;
+  try {
+    stored = localStorage.getItem(KEY);
+  } catch {
+    // Private mode, or storage denied. The toggle still works for the
+    // visit; it just will not be remembered.
+  }
+  apply(stored === 'on');
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-sound-toggle]')) {
+    button.addEventListener('click', () => {
+      const on = document.documentElement.dataset.uiSound !== 'on';
+      apply(on);
+      try {
+        localStorage.setItem(KEY, on ? 'on' : 'off');
+      } catch {
+        /* see above */
+      }
+      // Turning it on plays one tick, so the answer to "what did that
+      // do?" arrives with the click rather than at the next hover.
+      if (on) window.dispatchEvent(new CustomEvent('ui-sound:demo'));
+    });
+  }
+</script>
